@@ -13,6 +13,8 @@ Two dashboards, **Watchlist performance** and **Fundamentals and risk**, as a pl
    - **Build output directory:** `/`
 5. Click **Save and Deploy**. After about a minute you get a link like `finance-site.pages.dev`. That's your site.
 
+If Cloudflare instead shows a **Deploy command** field (the newer Workers screen), leave the build command empty and set the deploy command to `npx wrangler deploy`. The repo's `wrangler.jsonc` tells it to serve the files as a static site.
+
 From then on, every change pushed to this repo goes live automatically.
 
 **Optional: make it private.** Most personal data plans (EODHD, Alpha Vantage) don't allow republishing their data publicly. To lock the site to just you: in Cloudflare open **Zero Trust > Access > Applications > Add an application > Self-hosted**, enter your `*.pages.dev` address, and add a policy that allows only your email. You can also make the GitHub repo private (Settings > General > Danger Zone); Cloudflare keeps deploying it.
