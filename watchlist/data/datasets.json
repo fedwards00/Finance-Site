@@ -21,7 +21,7 @@
     },
     "daily": {
       "title": "Daily prices, 11 holdings + CAD rate (EODHD)",
-      "description": "Daily dividend-adjusted closes for the 11 holdings and the CAD per USD rate, saved by scripts/refresh.py from EODHD (the free plan returns about one year).",
+      "description": "Daily dividend-adjusted closes for the 11 holdings and the CAD per USD rate, Dec 2, 2025 to Dec 1, 2026 (crypto and FX to Dec 2), from EODHD. The free plan returns about one year.",
       "live": {
         "connector": "Stock",
         "tool": "get_historical_stock_prices"
@@ -32,7 +32,8 @@
       "numbers": [
         "adj_close"
       ],
-      "schedule": "Updated when scripts/refresh.py runs."
+      "schedule": "Updated when you ask Claude to refresh the daily prices.",
+      "updated": "2026-12-02T02:30:00Z"
     },
     "fool_articles": {
       "title": "Motley Fool articles, last 3 months",

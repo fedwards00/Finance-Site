@@ -1,40 +1,29 @@
 # Finance dashboards (static site)
 
-Two dashboards, **Watchlist performance** and **Fundamentals and risk**, exported as a plain static site. Each page loads saved CSV/JSON snapshots from its own `data/` folder. Nothing calls an API, connector or outside host at runtime, and there's no build step.
+Two dashboards, **Watchlist performance** and **Fundamentals and risk**, as a plain static site. Every number comes from the CSV/JSON files in this repo. There are no API calls, no server and no build step.
 
-```
-index.html                  landing page linking both dashboards
-assets/                     dash-runtime.js (reads data/ and runs the page scripts), dash.css, d3 v7.9.0
-watchlist/index.html        Watchlist performance
-watchlist/data/             daily.csv, snap.csv, cpi.csv, fool_*.json, datasets.json
-fundamentals/index.html     Fundamentals and risk (+ calcs.js, draw.js, now.js)
-fundamentals/data/          prices.csv, quarters.csv, insiders.csv, co_*.json, now_*.json, datasets.json
-scripts/refresh.py          refreshes price and CPI snapshots using API keys from the environment
-.github/workflows/refresh.yml  manual "Refresh data" Action, with an optional schedule (off by default)
-_headers, robots.txt        Cloudflare Pages headers (noindex, no-cache on data) and a crawler block
-```
+## Go live on Cloudflare (about 5 minutes)
 
-`data/datasets.json` in each folder lists every source the page reads: its file, a description, and when it was last saved. The "Where the numbers come from" section at the bottom of each page is built from this file.
+1. Go to **dash.cloudflare.com**, sign in, then open **Workers & Pages** in the left menu.
+2. Click **Create**, then the **Pages** tab, then **Connect to Git**.
+3. Connect your GitHub account if asked, then pick **Finance-Site** and click **Begin setup**.
+4. Leave everything at the defaults except these:
+   - **Framework preset:** None
+   - **Build command:** leave empty
+   - **Build output directory:** `/`
+5. Click **Save and Deploy**. After about a minute you get a link like `finance-site.pages.dev`. That's your site.
 
-## Before you publish: data licences
+From then on, every change pushed to this repo goes live automatically.
 
-Most personal or free data plans (EODHD, Alpha Vantage and similar) **don't allow public redistribution** of their data. This site serves the raw CSV files as well as the charts. So either:
+**Optional: make it private.** Most personal data plans (EODHD, Alpha Vantage) don't allow republishing their data publicly. To lock the site to just you: in Cloudflare open **Zero Trust > Access > Applications > Add an application > Self-hosted**, enter your `*.pages.dev` address, and add a policy that allows only your email. You can also make the GitHub repo private (Settings > General > Danger Zone); Cloudflare keeps deploying it.
 
-- **keep the site private**: put it behind **Cloudflare Access** (Zero Trust > Access > Applications > Add a self-hosted app for your `*.pages.dev` domain and any custom domain, with a policy that allows only your email). The free tier covers up to 50 users; or
-- **check your plans' terms** before making it public.
+## Updating the numbers
 
-Also keep the GitHub repository **private** for the same reason. The pages send `noindex` headers and `robots.txt` blocks crawlers, but that is no substitute for access control.
+Ask Claude to refresh the data. It pulls new prices through your connectors and pushes the updated files here, and Cloudflare redeploys. You don't need to set anything up.
 
-## Deploy on Cloudflare Pages
+`scripts/refresh.py` and the **Refresh data** GitHub Action are an optional do-it-yourself route that needs your own API keys (details at the end). They're off unless you use them.
 
-1. Cloudflare dashboard > **Workers & Pages** > **Create** > **Pages** > **Connect to Git**, and pick `fedwards00/Finance-Site`.
-2. Build settings: **Framework preset** None, **Build command** blank, **Build output directory** `/`.
-3. Save and deploy. Every push to `main` redeploys, including the commits the refresh Action makes.
-4. Add Cloudflare Access as above if you're keeping it private.
-
-To preview locally: `python3 -m http.server 8000` in the repo root, then open http://localhost:8000. Opening the files straight from disk won't work, because the browser blocks `fetch` on `file://`.
-
-## Refreshing the data
+## Do-it-yourself refresh (optional, needs API keys)
 
 ### What the script refreshes
 
@@ -48,8 +37,6 @@ To preview locally: `python3 -m http.server 8000` in the repo root, then open ht
 | `watchlist/data/cpi.csv`: US CPI | Alpha Vantage `CPI` | `ALPHAVANTAGE_API_KEY` (optional) |
 
 Month-end rows are only added for **complete** months. Adjusted closes shift whenever a dividend is paid, so new points are chained onto the last saved month to keep the long history consistent. The script prints when it rescales. The EODHD free plan returns about one year of daily data, so run it at least once a year or the month-end chain breaks. It will tell you if that happens.
-
-**First run:** `daily.csv` ships empty. Daily prices came from a live query in the original dashboard, not a saved file. Until you run the refresh once, the 1D to 1Y columns and the growth chart's short ranges show "No daily prices saved yet". The 5Y/10Y, after-inflation and Fundamentals sections work immediately.
 
 ### Run it on your computer
 
