@@ -1,0 +1,1392 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="dash-manifest" content="data/datasets.json">
+<title>Watchlist performance</title>
+<link rel="stylesheet" href="../assets/dash.css">
+<script src="../assets/d3.min.js"></script>
+<script src="../assets/dash-runtime.js"></script>
+</head>
+<body>
+<nav class="site-nav" aria-label="Dashboards"><a href="../">Finance dashboards</a><a href="../watchlist/" aria-current="page">Watchlist performance</a><a href="../fundamentals/">Fundamentals and risk</a></nav>
+<div id="dash-root">
+<style>
+.ix-wrap{display:flex;flex-direction:column;gap:var(--cds-gap-lg);font-family:var(--font-anthropic-sans);color:var(--color-fg)}
+.ix-title{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);line-height:1.2;margin:0}
+.ix-takeaway{margin:var(--cds-gap-sm) 0 0;font-size:var(--cds-font-size-body);line-height:1.5}
+.ix-meta{margin:var(--cds-gap-xs) 0 0;color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);line-height:1.5}
+.ix-bar{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--cds-gap-sm)}
+.ix-controls{display:flex;flex-wrap:wrap;gap:var(--cds-gap-sm)}
+.ix-seg{display:inline-flex;border:1px solid var(--color-border-line);border-radius:var(--cds-radius);overflow:hidden;flex:none}
+.ix-seg button{appearance:none;border:0;background:transparent;color:var(--color-fg-muted);font:inherit;font-size:var(--cds-font-size-caption);padding:6px 11px;cursor:pointer}
+.ix-seg button+button{border-left:1px solid var(--color-border-line)}
+.ix-seg button[aria-pressed="true"]{background:var(--color-bg);color:var(--color-fg);font-weight:var(--cds-font-weight-medium)}
+.ix-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg)}
+.ix-h{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0}
+.ix-sub{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);margin:2px 0 0}
+.ix-scroll{overflow-x:auto;margin-top:var(--cds-gap-md)}
+.ix-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:var(--cds-font-size-body)}
+.ix-table th,.ix-table td{padding:8px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--color-border-line)}
+.ix-table th:first-child,.ix-table td:first-child{text-align:left;padding-left:0}
+.ix-table thead th{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);font-weight:var(--cds-font-weight-medium)}
+.ix-table tbody tr:last-child td{border-bottom:0}
+.ix-table .ix-split{border-left:1px solid var(--color-border-line)}
+.ix-fund{display:flex;align-items:center;gap:8px}
+.ix-fund small{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.ix-sw{display:inline-block;width:10px;height:10px;border-radius:2px;flex:none}
+.ix-sw.dashed{background:transparent!important;border:2px dashed currentColor;width:6px;height:6px}
+.ix-neg{color:var(--color-bad)}
+.ix-na{color:var(--color-fg-muted)}
+.ix-best{font-weight:var(--cds-font-weight-medium);background:color-mix(in srgb,var(--color-ok) 16%,transparent);border-radius:4px;padding:2px 6px;margin:-2px -6px}
+.ix-note{margin:var(--cds-gap-md) 0 0;color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);line-height:1.5}
+.ix-chips{display:flex;flex-wrap:wrap;gap:6px;margin:var(--cds-gap-md) 0 0}
+.ix-chip{appearance:none;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--color-border-line);background:var(--color-bg);color:var(--color-fg);font:inherit;font-size:var(--cds-font-size-caption);padding:5px 10px;border-radius:999px;cursor:pointer}
+.ix-chip[aria-pressed="false"]{background:transparent;color:var(--color-fg-muted);opacity:.6}
+.ix-chip[aria-pressed="false"] .ix-sw{filter:grayscale(1)}
+.ix-chip b{font-weight:var(--cds-font-weight-medium);font-variant-numeric:tabular-nums}
+.ix-chip.ix-all{color:var(--color-fg-muted);background:transparent}
+.ix-chart{position:relative;min-height:340px;margin-top:var(--cds-gap-sm)}
+.ix-chart svg{display:block;width:100%}
+.ix-chart .tick text{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption);font-family:var(--font-anthropic-sans)}
+.ix-chart .domain{stroke:var(--cds-chart-axis)}
+.ix-chart .tick line{stroke:var(--cds-chart-grid)}
+.ix-empty{display:flex;align-items:center;justify-content:center;min-height:340px;color:var(--color-fg-muted);font-size:var(--cds-font-size-body);text-align:center;padding:0 var(--cds-pad-lg)}
+.ix-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:8px 10px;font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums;white-space:nowrap;z-index:2}
+.ix-tip .d{color:var(--cds-text-secondary);margin-bottom:4px}
+.ix-tip .r{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.ix-tip .r span:first-child{display:flex;align-items:center;gap:6px}
+.ix-details{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);line-height:1.55}
+.ix-details summary{cursor:pointer;color:var(--color-fg)}
+.ix-details ul{margin:var(--cds-gap-sm) 0 0;padding-left:18px}
+.ix-details li{margin-bottom:4px}
+</style>
+
+<div class="ix-wrap">
+  <header id="overview">
+    <div class="ix-bar">
+      <h1 class="ix-title">Watchlist performance</h1>
+      <div class="ix-seg" role="group" aria-label="Currency">
+        <button type="button" data-ccy="CAD" aria-pressed="true">CAD</button>
+        <button type="button" data-ccy="native" aria-pressed="false">Native currency</button>
+      </div>
+    </div>
+    <p class="ix-takeaway"><span data-draw="takeaway" class="dash-skeleton">—</span></p>
+    <p class="ix-meta">Total return with dividends reinvested, in <span data-draw="ccyLabel">—</span>. 1D to 1Y are to the <span data-draw="asOf" data-source="returns" data-field="as_of" data-row="0">—</span> close (EODHD, saved daily snapshot). 5Y and 10Y are to the <span data-draw="longEnd" data-source="long_returns" data-field="long_end" data-where="id=googl">—</span> month-end close (Alpha Vantage, then EODHD). Saved snapshots, updated when the refresh script runs.</p>
+  </header>
+
+  <section class="ix-card" id="returns">
+    <h2 class="ix-h">Returns by period</h2>
+    <p class="ix-sub" data-draw="returnsSub">—</p>
+    <div class="ix-scroll">
+      <table class="ix-table" data-source="returns" data-row-key="id">
+        <thead>
+          <tr>
+            <th data-field="fund">Holding</th>
+            <th data-field="r1d">1D</th>
+            <th data-field="r1w">1W</th>
+            <th data-field="r1m">1M</th>
+            <th data-field="r3m">3M</th>
+            <th data-field="r6m">6M</th>
+            <th data-field="r1y">1Y</th>
+            <th data-source="long_returns" data-field="r5y" class="ix-split">5Y total</th>
+            <th data-source="long_returns" data-field="r5y_ann">5Y /yr</th>
+            <th data-source="long_returns" data-field="r10y" class="ix-split">10Y total</th>
+            <th data-source="long_returns" data-field="r10y_ann">10Y /yr</th>
+          </tr>
+        </thead>
+        <tbody data-draw="returnsBody"></tbody>
+      </table>
+    </div>
+    <p class="ix-note" id="long-note">5Y and 10Y use Alpha Vantage month-end prices: 5Y runs from the <span data-draw="start5y" data-source="long_returns" data-field="start_5y" data-where="id=googl">—</span> close and 10Y from the <span data-draw="start10y" data-source="long_returns" data-field="start_10y" data-where="id=googl">—</span> close. XEQT launched in August 2019, and Alpha Vantage's history for Sprott Physical Gold's TSX listing starts in March 2018, so both show N/A for 10Y. The month-end prices are a saved snapshot. To roll 5Y and 10Y forward after a month ends, ask Claude to refresh the 5Y/10Y prices.</p>
+    <p class="ix-note" id="long-error" hidden>5Y and 10Y appear once the month-end price snapshot loads. Run the refresh script if it's missing.</p>
+    <p class="ix-note" id="missing-note" hidden>No data came back for <span data-draw="missingList">—</span>, so those cells show N/A.</p>
+    <span data-draw="flags"></span>
+  </section>
+
+  <section class="ix-card" id="growth">
+    <div class="ix-bar">
+      <div>
+        <h2 class="ix-h">Growth of $10,000</h2>
+        <p class="ix-sub" data-draw="growthSub">—</p>
+      </div>
+      <div class="ix-controls">
+        <div class="ix-seg" role="group" aria-label="Chart values"><button type="button" data-units="usd" aria-pressed="true">$10k</button><button type="button" data-units="pct" aria-pressed="false">%</button></div>
+        <style>.ix-controls{display:flex;flex-wrap:wrap;gap:var(--cds-gap-sm)}.ix-pct{font-weight:400;color:var(--color-fg-muted)}.ix-pct.ix-neg{color:var(--color-bad)}</style>
+        <div class="ix-seg" role="group" aria-label="Chart scale">
+          <button type="button" data-scale="linear" aria-pressed="true">Linear</button>
+          <button type="button" data-scale="log" aria-pressed="false">Log</button>
+        </div>
+        <div class="ix-seg" role="group" aria-label="Chart period">
+          <button type="button" data-range="1W" aria-pressed="false">1W</button>
+          <button type="button" data-range="1M" aria-pressed="false">1M</button>
+          <button type="button" data-range="3M" aria-pressed="false">3M</button>
+          <button type="button" data-range="6M" aria-pressed="false">6M</button>
+          <button type="button" data-range="1Y" aria-pressed="true">1Y</button>
+          <button type="button" data-range="5Y" aria-pressed="false">5Y</button>
+          <button type="button" data-range="10Y" aria-pressed="false">10Y</button>
+        </div>
+      </div>
+    </div>
+    <div class="ix-chips" role="group" aria-label="Holdings shown on the chart">
+      <button type="button" class="ix-chip" data-fund="googl" aria-pressed="true"><span class="ix-sw" data-sw="0"></span>Alphabet <b data-draw="growthEnd" data-fund="googl" data-source="growth_end" data-field="value" data-where="id=googl">—</b></button>
+      <button type="button" class="ix-chip" data-fund="amzn" aria-pressed="true"><span class="ix-sw" data-sw="1"></span>Amazon <b data-draw="growthEnd" data-fund="amzn" data-source="growth_end" data-field="value" data-where="id=amzn">—</b></button>
+      <button type="button" class="ix-chip" data-fund="bte" aria-pressed="true"><span class="ix-sw" data-sw="2"></span>Baytex <b data-draw="growthEnd" data-fund="bte" data-source="growth_end" data-field="value" data-where="id=bte">—</b></button>
+      <button type="button" class="ix-chip" data-fund="nvda" aria-pressed="true"><span class="ix-sw" data-sw="3"></span>NVIDIA <b data-draw="growthEnd" data-fund="nvda" data-source="growth_end" data-field="value" data-where="id=nvda">—</b></button>
+      <button type="button" class="ix-chip" data-fund="tsm" aria-pressed="true"><span class="ix-sw" data-sw="4"></span>TSMC <b data-draw="growthEnd" data-fund="tsm" data-source="growth_end" data-field="value" data-where="id=tsm">—</b></button>
+      <button type="button" class="ix-chip" data-fund="now" aria-pressed="true"><span class="ix-sw" data-sw="5"></span>ServiceNow <b data-draw="growthEnd" data-fund="now" data-source="growth_end" data-field="value" data-where="id=now">—</b></button>
+      <button type="button" class="ix-chip" data-fund="phys" aria-pressed="true"><span class="ix-sw" data-sw="6"></span>Sprott Gold <b data-draw="growthEnd" data-fund="phys" data-source="growth_end" data-field="value" data-where="id=phys">—</b></button>
+      <button type="button" class="ix-chip" data-fund="wcp" aria-pressed="true"><span class="ix-sw" data-sw="7"></span>Whitecap <b data-draw="growthEnd" data-fund="wcp" data-source="growth_end" data-field="value" data-where="id=wcp">—</b></button>
+      <button type="button" class="ix-chip" data-fund="xeqt" aria-pressed="true"><span class="ix-sw" data-sw="8"></span>XEQT <b data-draw="growthEnd" data-fund="xeqt" data-source="growth_end" data-field="value" data-where="id=xeqt">—</b></button>
+      <button type="button" class="ix-chip" data-fund="btc" aria-pressed="true"><span class="ix-sw" data-sw="9"></span>Bitcoin <b data-draw="growthEnd" data-fund="btc" data-source="growth_end" data-field="value" data-where="id=btc">—</b></button>
+      <button type="button" class="ix-chip" data-fund="eth" aria-pressed="true"><span class="ix-sw" data-sw="10"></span>Ethereum <b data-draw="growthEnd" data-fund="eth" data-source="growth_end" data-field="value" data-where="id=eth">—</b></button>
+      <button type="button" class="ix-chip ix-all" data-show="all">Show all</button>
+      <button type="button" class="ix-chip ix-all" data-show="none">Hide all</button>
+    </div>
+    <div class="ix-chart" id="growth-chart" data-draw="growthChart" data-source="growth growth_long growth_end growth_long_end"></div>
+  </section>
+
+  <section class="ix-card" id="real">
+    <style>
+    .rl-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--cds-gap-sm);margin-top:var(--cds-gap-md)}
+    .rl-stat{background:var(--color-bg);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-sm) var(--cds-pad-md)}
+    .rl-k{display:block;color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);line-height:1.4}
+    .rl-stat b{display:block;font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-heading);font-variant-numeric:tabular-nums;margin-top:2px}
+    .rl-legend{display:flex;flex-wrap:wrap;gap:var(--cds-gap-md);margin-top:var(--cds-gap-md);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+    .rl-legend span{display:inline-flex;align-items:center;gap:6px}
+    .rl-ln{display:inline-block;width:18px;height:0;border-top:2px solid currentColor}
+    .rl-ln.thick{border-top-width:3px}
+    .rl-ln.dash{border-top-style:dashed}
+    .rl-sub2{margin:var(--cds-gap-lg) 0 0}
+    .rl-table td small{display:block;color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+    .rl-chart .rl-mark{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption);font-family:var(--font-anthropic-sans)}
+    </style>
+    <h2 class="ix-h">After inflation</h2>
+    <p class="ix-takeaway"><span data-draw="rlTakeaway" class="dash-skeleton">—</span></p>
+    <div class="rl-stats">
+      <div class="rl-stat"><span class="rl-k">Prices since end of 2019 (Canada)</span><b data-draw="rlSince" data-source="inflation" data-field="since2020" data-where="country=CA">—</b></div>
+      <div class="rl-stat"><span class="rl-k">Yearly inflation since 2020 (Canada)</span><b data-draw="rlAnn" data-source="inflation" data-field="since2020_ann" data-where="country=CA">—</b></div>
+      <div class="rl-stat"><span class="rl-k">Yearly inflation 2017 to 2019 (Canada)</span><b data-draw="rlPre" data-source="inflation" data-field="pre2020_ann" data-where="country=CA">—</b></div>
+      <div class="rl-stat"><span class="rl-k">$10,000 from Dec 2019 in today's prices</span><b data-draw="rlNeed" data-source="inflation" data-field="need" data-where="country=CA">—</b></div>
+    </div>
+
+    <div class="ix-bar rl-sub2" id="real-growth">
+      <div>
+        <h3 class="ix-h">Nominal vs inflation-adjusted growth of $10,000</h3>
+        <p class="ix-sub" data-draw="rlGrowthSub">—</p>
+      </div>
+      <div class="ix-controls">
+        <select class="dash-select" id="rl-pick" aria-label="Holding for the inflation chart">
+          <option value="googl">Alphabet</option>
+          <option value="amzn">Amazon</option>
+          <option value="bte">Baytex Energy</option>
+          <option value="nvda">NVIDIA</option>
+          <option value="tsm">TSMC</option>
+          <option value="now">ServiceNow</option>
+          <option value="phys">Sprott Physical Gold</option>
+          <option value="wcp">Whitecap Resources</option>
+          <option value="xeqt">XEQT</option>
+          <option value="btc">Bitcoin</option>
+          <option value="eth">Ethereum</option>
+        </select>
+        <div class="ix-seg" role="group" aria-label="Inflation chart period">
+          <button type="button" data-rlrange="2020" aria-pressed="true">Since 2020</button>
+          <button type="button" data-rlrange="5Y" aria-pressed="false">5Y</button>
+          <button type="button" data-rlrange="10Y" aria-pressed="false">10Y</button>
+        </div>
+      </div>
+    </div>
+    <div class="rl-stats">
+      <div class="rl-stat"><span class="rl-k">Value now, nominal</span><b data-draw="rgNominal" data-source="real_growth_end" data-field="nominal" data-row="0">—</b></div>
+      <div class="rl-stat"><span class="rl-k">Needed just to keep up with prices</span><b data-draw="rgHurdle" data-source="real_growth_end" data-field="hurdle" data-row="0">—</b></div>
+      <div class="rl-stat"><span class="rl-k">Real gain, in today's dollars</span><b data-draw="rgGain" data-source="real_growth_end" data-field="real_gain" data-row="0">—</b></div>
+      <div class="rl-stat"><span class="rl-k">Inflation-adjusted return</span><b data-draw="rgReal" data-source="real_growth_end" data-field="real_pct" data-row="0">—</b></div>
+    </div>
+    <div class="rl-legend" aria-hidden="true">
+      <span><i class="rl-ln" data-rlsw="0"></i>Nominal value</span>
+      <span><i class="rl-ln thick" data-rlsw="1"></i>Inflation-adjusted value (start-of-period dollars)</span>
+      <span><i class="rl-ln dash" data-rlsw="ref"></i>Break-even with inflation</span>
+    </div>
+    <div class="ix-chart rl-chart" id="real-chart" data-draw="rlChart" data-source="real_growth real_growth_end"></div>
+
+    <h3 class="ix-h rl-sub2" id="real-returns">Total returns, nominal vs real</h3>
+    <p class="ix-sub" data-draw="rlTableSub">—</p>
+    <div class="ix-scroll">
+      <table class="ix-table rl-table" data-source="real_returns" data-row-key="id">
+        <thead>
+          <tr>
+            <th data-field="fund">Holding</th>
+            <th data-field="n2020">Since 2020 nominal</th>
+            <th data-field="r2020">Since 2020 real</th>
+            <th data-field="infl_share2020">Share of gain from inflation</th>
+            <th data-field="n5y" class="ix-split">5Y nominal</th>
+            <th data-field="r5y">5Y real</th>
+            <th data-field="n10y" class="ix-split">10Y nominal</th>
+            <th data-field="r10y">10Y real</th>
+            <th data-field="r10y_ann">10Y real /yr</th>
+          </tr>
+        </thead>
+        <tbody data-draw="rlBody"></tbody>
+      </table>
+    </div>
+    <p class="ix-note">Real return = nominal growth divided by the rise in consumer prices over the same months, so it shows the change in what the money can buy. "Share of gain from inflation" is how much of the dollar gain since 2019 was only needed to keep up with Canadian (or US) prices; the rest is real growth. In CAD view every holding is deflated by Canada's CPI (Statistics Canada, via the Bank of Canada). In native-currency view, US-listed names and crypto use US CPI (BLS, via Alpha Vantage) and TSX names use Canada's CPI. "Since 2020" starts at the December 2019 month-end close. CPI is a saved monthly snapshot through <span data-draw="rlCpiEnd" data-source="inflation" data-field="end_month" data-where="country=CA">—</span>; ask Claude to refresh it along with the 5Y/10Y prices. US CPI for October 2025 was never published (US government shutdown), so it is filled in from September and November.</p>
+  </section>
+
+  <section class="ix-card" id="fool">
+    <style>
+    .fl-head{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--cds-gap-sm);margin-top:var(--cds-gap-md)}
+    .fl-stat{background:var(--color-bg);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-sm) var(--cds-pad-md)}
+    .fl-k{display:block;color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+    .fl-stat b{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium)}
+    .fl-months{display:flex;flex-wrap:wrap;gap:var(--cds-gap-sm);margin-top:var(--cds-gap-sm)}
+    .fl-month{flex:1 1 110px;border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:6px 10px;font-size:var(--cds-font-size-caption)}
+    .fl-month span{display:block;color:var(--color-fg-muted)}
+    .fl-pos{color:var(--color-ok)}.fl-neg{color:var(--color-bad)}.fl-mid{color:var(--color-fg-muted)}
+    .fl-summary{margin:var(--cds-gap-md) 0 0;line-height:1.55}
+    .fl-note{margin:var(--cds-gap-xs) 0 0;line-height:1.5;font-weight:var(--cds-font-weight-medium)}
+    .fl-table td,.fl-table th{text-align:left;white-space:normal;vertical-align:top}
+    .fl-table td:first-child{white-space:nowrap;color:var(--color-fg-muted)}
+    .fl-table a{color:var(--color-fg)}
+    .fl-table small{display:block;color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);margin-top:2px}
+    .fl-tag{display:inline-block;font-size:var(--cds-font-size-caption);border-radius:999px;padding:1px 8px;border:1px solid currentColor}
+    </style>
+    <div class="ix-bar">
+      <div>
+        <h2 class="ix-h">Motley Fool coverage, last 3 months</h2>
+        <p class="ix-sub">Articles from fool.com and fool.ca found by search, a sample rather than every piece published. Summaries and the bullish, mixed or bearish rating of each article are Claude's reading of it.</p>
+      </div>
+      <select class="dash-select" id="fool-pick" aria-label="Holding">
+        <option value="googl">Alphabet</option>
+        <option value="amzn">Amazon</option>
+        <option value="bte">Baytex Energy</option>
+        <option value="nvda">NVIDIA</option>
+        <option value="tsm">TSMC</option>
+        <option value="now">ServiceNow</option>
+        <option value="phys">Sprott Physical Gold</option>
+        <option value="wcp">Whitecap Resources</option>
+        <option value="xeqt">XEQT</option>
+        <option value="btc">Bitcoin</option>
+        <option value="eth">Ethereum</option>
+      </select>
+    </div>
+    <div class="fl-head">
+      <div class="fl-stat"><span class="fl-k">Articles</span><b data-draw="flCount">—</b></div>
+      <div class="fl-stat"><span class="fl-k">Overall lean</span><b data-draw="flLean">—</b></div>
+      <div class="fl-stat"><span class="fl-k">Sentiment shift (last 30 days vs before)</span><b data-draw="flShift">—</b></div>
+    </div>
+    <div class="fl-months" data-draw="flMonths"></div>
+    <p class="fl-summary" data-draw="flSummary">—</p>
+    <p class="fl-note" data-draw="flNote">—</p>
+    <p class="ix-note" data-draw="flLive">—</p>
+    <div class="ix-scroll">
+      <table class="ix-table fl-table" data-source="fool_articles" data-row-key="aid">
+        <thead><tr><th data-field="date">Date</th><th data-field="title">Article</th><th data-field="stance">Lean</th></tr></thead>
+        <tbody data-draw="flArticles"></tbody>
+      </table>
+    </div>
+    <p class="ix-note">Ratings, summaries and the shift note cover <span data-draw="flWindow" data-source="fool_sentiment">—</span> and stay fixed until you ask Claude to refresh the Motley Fool summaries.</p>
+  </section>
+
+  <details class="ix-details" id="notes">
+    <summary>How these numbers are worked out</summary>
+    <ul>
+      <li>Returns use dividend-adjusted closes, so they include reinvested dividends. Alphabet is the Class A share (GOOGL), TSMC is its US-listed ADR (TSM), and ServiceNow is NOW. Baytex (BTE), Sprott Physical Gold Trust (PHYS), Whitecap (WCP) and XEQT are their TSX listings in CAD. Bitcoin and Ethereum are priced in USD and pay no dividends.</li>
+      <li>Bitcoin and Ethereum trade every day, so their 1D is the last calendar day, and their month-end is the last day of the month. After a weekend or holiday, their 1D can cover a different stretch than the stocks'.</li>
+      <li>CAD view converts the US-listed names from USD at each day's (or month-end's) CAD per USD rate. Native view shows US names in USD and TSX names in CAD, so the two groups are not directly comparable in that view.</li>
+      <li>1D to 1Y come from EODHD daily prices. All holdings are measured to the same date: the latest close every one of them has. A day when only one market traded shows up once both have closed.</li>
+      <li>Each of those periods compares that date's close to the last close on or before the same calendar date 1 week, 1, 3, 6 or 12 months earlier. 1D compares the last two closes. 1Y currently starts at the <span data-draw="start1y" data-source="returns" data-field="start_1y" data-row="0">—</span> close, the earliest one EODHD's free plan returns.</li>
+      <li>5Y and 10Y come from Alpha Vantage monthly prices and the month-end CAD per USD rate. They compare the latest complete month-end close to the month-end close 60 or 120 months earlier. The 5Y and 10Y chart views use the same month-end points.</li>
+      <li>The After inflation section divides each return by the rise in the all-items Consumer Price Index over the same months. Canada's CPI (Statistics Canada series V41690973, via the Bank of Canada) is used for everything in CAD view; in native-currency view, USD holdings use US CPI-U (BLS, via Alpha Vantage). Month-end prices are matched to that month's CPI.</li>
+      <li>"/yr" is the annualized (compound annual) return over that period. The Log scale option makes very different growth rates easier to compare on the chart.</li>
+    </ul>
+  </details>
+</div>
+
+<script>
+const loadDaily = async ({ answer, call }) => {
+  const rowsOf = (res, symbol) => {
+    if (typeof res === 'string') throw new Error(res.slice(0, 200));
+    const list = Array.isArray(res) ? res : res && Array.isArray(res.data) ? res.data : null;
+    if (!list) throw new Error((res && (res.message || (res.error && (res.error.message || res.error)))) || 'No price rows for ' + symbol);
+    return list.filter((r) => r && r.date && Number(r.adjusted_close) > 0)
+      .map((r) => ({ symbol, date: String(r.date).slice(0, 10), adj_close: Number(r.adjusted_close) }));
+  };
+  const others = ['AMZN.US', 'BTE.TO', 'NVDA.US', 'TSM.US', 'NOW.US', 'PHYS.TO', 'WCP.TO', 'XEQT.TO', 'BTC-USD.CC', 'ETH-USD.CC', 'USDCAD.FOREX'];
+  const rows = rowsOf(answer, 'GOOGL.US');
+  const missing = [];
+  const results = await Promise.allSettled(others.map((t) => call('get_historical_stock_prices', { ticker: t, start_date: '2015-11-01', period: 'd', order: 'a', fmt: 'json' })));
+  results.forEach((r, i) => {
+    try {
+      if (r.status !== 'fulfilled') throw new Error(String((r.reason && r.reason.message) || r.reason));
+      rows.push(...rowsOf(r.value, others[i]));
+    } catch (e) { missing.push(others[i] + ': ' + String(e.message || e).slice(0, 120)); }
+  });
+  rows.sort((a, b) => (a.symbol < b.symbol ? -1 : a.symbol > b.symbol ? 1 : a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
+  return { data: rows, columns: ['symbol', 'date', 'adj_close'], meta: missing.length ? [{ label: 'Not loaded', value: missing.join('; ') }] : [] };
+};
+dash.loader('daily', {
+  description: 'Fetches daily prices for GOOGL, then the other eight holdings and the USD to CAD rate in parallel, and keeps each day\'s date and dividend-adjusted close. A holding that fails is left out and named in the notes.',
+  fn: loadDaily,
+});
+
+dash.calc('returns', {
+  title: 'Total returns, 1D to 1Y',
+  description: 'Percent change in dividend-adjusted daily closes, in the chosen currency, measured back from the latest close all holdings share.',
+  inputs: ['daily'],
+  fn: (daily) => {
+    const ccy = dash.params().ccy === 'native' ? 'native' : 'CAD';
+    const funds = [
+      ['googl', 'Alphabet', 'GOOGL', 'GOOGL.US', true], ['amzn', 'Amazon', 'AMZN', 'AMZN.US', true],
+      ['bte', 'Baytex Energy', 'BTE', 'BTE.TO', false], ['nvda', 'NVIDIA', 'NVDA', 'NVDA.US', true],
+      ['tsm', 'TSMC', 'TSM', 'TSM.US', true], ['now', 'ServiceNow', 'NOW', 'NOW.US', true],
+      ['phys', 'Sprott Physical Gold', 'PHYS', 'PHYS.TO', false], ['wcp', 'Whitecap Resources', 'WCP', 'WCP.TO', false],
+      ['xeqt', 'XEQT', 'XEQT', 'XEQT.TO', false], ['btc', 'Bitcoin', 'BTC', 'BTC-USD.CC', true],
+      ['eth', 'Ethereum', 'ETH', 'ETH-USD.CC', true],
+    ];
+    const bySym = {};
+    (daily || []).forEach((r) => { (bySym[r.symbol] = bySym[r.symbol] || []).push(r); });
+    Object.values(bySym).forEach((s) => s.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0)));
+    const fx = bySym['USDCAD.FOREX'] || [];
+    const lastIdx = (s, d) => { let lo = 0, hi = s.length - 1, ans = -1; while (lo <= hi) { const m = (lo + hi) >> 1; if (s[m].date <= d) { ans = m; lo = m + 1; } else hi = m - 1; } return ans; };
+    const fxOn = (d) => { const i = lastIdx(fx, d); return i < 0 ? null : fx[i].adj_close; };
+    const series = funds.map(([, , , sym, usd]) => (bySym[sym] || [])
+      .map((r) => ({ date: r.date, v: ccy === 'CAD' && usd ? (fxOn(r.date) ? r.adj_close * fxOn(r.date) : null) : r.adj_close }))
+      .filter((p) => p.v != null));
+    const live = series.filter((s) => s.length > 1);
+    if (!live.length) return [];
+    const asOf = live.map((s) => s[s.length - 1].date).sort()[0];
+    const back = (d, months, days) => {
+      const [y, m, dd] = d.split('-').map(Number);
+      if (days) return new Date(Date.UTC(y, m - 1, dd - days)).toISOString().slice(0, 10);
+      const t = new Date(Date.UTC(y, m - 1 - months, 1));
+      const dim = new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth() + 1, 0)).getUTCDate();
+      return new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), Math.min(dd, dim))).toISOString().slice(0, 10);
+    };
+    const pct = (x) => (x == null || !isFinite(x) ? null : Math.round(x * 1000) / 10);
+    const periods = [['r1w', 0, 7], ['r1m', 1, 0], ['r3m', 3, 0], ['r6m', 6, 0], ['r1y', 12, 0]];
+    return funds.map(([id, fund, ticker, , usd], k) => {
+      const s = series[k];
+      const row = { id, fund, ticker, currency: ccy === 'CAD' ? 'CAD' : (usd ? 'USD' : 'CAD'), as_of: asOf, start_1y: null, r1d: null, r1w: null, r1m: null, r3m: null, r6m: null, r1y: null };
+      const e = lastIdx(s, asOf);
+      if (e < 1) return row;
+      const end = s[e].v;
+      row.r1d = pct(end / s[e - 1].v - 1);
+      for (const [key, months, days] of periods) {
+        const target = back(asOf, months, days);
+        let i = lastIdx(s, target);
+        if (i < 0 && (Date.parse(s[0].date) - Date.parse(target)) / 864e5 <= 7) i = 0;
+        const cum = i < 0 || i >= e ? null : end / s[i].v - 1;
+        row[key] = pct(cum);
+        if (key === 'r1y' && cum != null) row.start_1y = s[i].date;
+      }
+      return row;
+    });
+  },
+});
+
+dash.calc('growth', {
+  title: 'Growth of $10,000 (1W to 1Y)',
+  description: 'Daily value of $10,000 invested at the start of the chosen period, dividends reinvested, in the chosen currency.',
+  inputs: ['daily'],
+  fn: (daily) => {
+    const p = dash.params();
+    const spans = { '1W': [0, 7], '1M': [1, 0], '3M': [3, 0], '6M': [6, 0], '1Y': [12, 0] };
+    if (p.range === '5Y' || p.range === '10Y') return [];
+    const [months, days] = spans[p.range] || spans['1Y'];
+    const ccy = p.ccy === 'native' ? 'native' : 'CAD';
+    const funds = [
+      ['googl', 'Alphabet', 'GOOGL.US', true], ['amzn', 'Amazon', 'AMZN.US', true], ['bte', 'Baytex', 'BTE.TO', false],
+      ['nvda', 'NVIDIA', 'NVDA.US', true], ['tsm', 'TSMC', 'TSM.US', true], ['now', 'ServiceNow', 'NOW.US', true],
+      ['phys', 'Sprott Gold', 'PHYS.TO', false], ['wcp', 'Whitecap', 'WCP.TO', false], ['xeqt', 'XEQT', 'XEQT.TO', false],
+      ['btc', 'Bitcoin', 'BTC-USD.CC', true], ['eth', 'Ethereum', 'ETH-USD.CC', true],
+    ];
+    const bySym = {};
+    (daily || []).forEach((r) => { (bySym[r.symbol] = bySym[r.symbol] || []).push(r); });
+    Object.values(bySym).forEach((s) => s.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0)));
+    const fx = bySym['USDCAD.FOREX'] || [];
+    const lastIdx = (s, d) => { let lo = 0, hi = s.length - 1, ans = -1; while (lo <= hi) { const m = (lo + hi) >> 1; if (s[m].date <= d) { ans = m; lo = m + 1; } else hi = m - 1; } return ans; };
+    const fxOn = (d) => { const i = lastIdx(fx, d); return i < 0 ? null : fx[i].adj_close; };
+    const series = funds.map(([, , sym, usd]) => (bySym[sym] || [])
+      .map((r) => ({ date: r.date, v: ccy === 'CAD' && usd ? (fxOn(r.date) ? r.adj_close * fxOn(r.date) : null) : r.adj_close }))
+      .filter((q) => q.v != null));
+    const live = series.filter((s) => s.length > 1);
+    if (!live.length) return [];
+    const asOf = live.map((s) => s[s.length - 1].date).sort()[0];
+    const [y, m, dd] = asOf.split('-').map(Number);
+    let target;
+    if (days) target = new Date(Date.UTC(y, m - 1, dd - days)).toISOString().slice(0, 10);
+    else {
+      const t = new Date(Date.UTC(y, m - 1 - months, 1));
+      const dim = new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth() + 1, 0)).getUTCDate();
+      target = new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), Math.min(dd, dim))).toISOString().slice(0, 10);
+    }
+    const out = [];
+    funds.forEach(([id, fund], k) => {
+      const s = series[k];
+      const e = lastIdx(s, asOf);
+      let i = lastIdx(s, target);
+      if (s.length && i < 0 && (Date.parse(s[0].date) - Date.parse(target)) / 864e5 <= 7) i = 0;
+      if (i < 0 || i >= e) return;
+      const base = s[i].v;
+      for (let j = i; j <= e; j++) out.push({ id, fund, date: s[j].date, value: Math.round((s[j].v / base) * 10000 * 100) / 100 });
+    });
+    return out;
+  },
+});
+
+dash.calc('long_returns', {
+  title: '5Y and 10Y total returns',
+  description: 'Percent change between month-end dividend-adjusted closes 60 and 120 months apart, in the chosen currency.',
+  inputs: ['snap'],
+  fn: (snap) => {
+    const monthly = [];
+    (snap || []).forEach((r) => {
+      if (r.symbol && r.date && Number(r.adj_close) > 0) monthly.push({ symbol: String(r.symbol), date: String(r.date).slice(0, 10), adj_close: Number(r.adj_close) });
+    });
+    const ccy = dash.params().ccy === 'native' ? 'native' : 'CAD';
+    const funds = [
+      ['googl', 'Alphabet', 'GOOGL', true], ['amzn', 'Amazon', 'AMZN', true], ['bte', 'Baytex Energy', 'BTE.TRT', false],
+      ['nvda', 'NVIDIA', 'NVDA', true], ['tsm', 'TSMC', 'TSM', true], ['now', 'ServiceNow', 'NOW', true],
+      ['phys', 'Sprott Physical Gold', 'PHYS.TRT', false], ['wcp', 'Whitecap Resources', 'WCP.TRT', false], ['xeqt', 'XEQT', 'XEQT.TRT', false],
+      ['btc', 'Bitcoin', 'BTC', true], ['eth', 'Ethereum', 'ETH', true],
+    ];
+    const by = {};
+    (monthly || []).forEach((r) => { (by[r.symbol] = by[r.symbol] || {})[r.date.slice(0, 7)] = r; });
+    const fx = by.USDCAD || {};
+    const complete = (d) => {
+      const [y, m, dd] = d.split('-').map(Number);
+      const last = new Date(Date.UTC(y, m, 0)).getUTCDate();
+      for (let k = dd + 1; k <= last; k++) { const wd = new Date(Date.UTC(y, m - 1, k)).getUTCDay(); if (wd !== 0 && wd !== 6) return false; }
+      return true;
+    };
+    const lastComplete = (sym) => {
+      const months = Object.keys(by[sym] || {}).sort();
+      if (!months.length) return null;
+      const lm = months[months.length - 1];
+      return complete(by[sym][lm].date) ? lm : months[months.length - 2] || null;
+    };
+    const ends = funds.map(([, , sym]) => lastComplete(sym)).filter(Boolean).sort();
+    if (!ends.length) return [];
+    const endYm = ends[0];
+    const shift = (ym, n) => { const [y, m] = ym.split('-').map(Number); const t = y * 12 + (m - 1) - n; return Math.floor(t / 12) + '-' + String((t % 12) + 1).padStart(2, '0'); };
+    const val = (sym, usd, ym) => {
+      const r = (by[sym] || {})[ym];
+      if (!r) return null;
+      if (ccy === 'CAD' && usd) return fx[ym] ? r.adj_close * fx[ym].adj_close : null;
+      return r.adj_close;
+    };
+    const pct = (x) => (x == null || !isFinite(x) ? null : Math.round(x * 1000) / 10);
+    return funds.map(([id, fund, sym, usd]) => {
+      const end = val(sym, usd, endYm);
+      const endRow = (by[sym] || {})[endYm];
+      const row = { id, fund, long_end: endRow ? endRow.date : null, start_5y: null, start_10y: null };
+      for (const [key, months] of [['r5y', 60], ['r10y', 120]]) {
+        const ym = shift(endYm, months);
+        const base = val(sym, usd, ym);
+        const cum = end != null && base != null ? end / base - 1 : null;
+        row[key] = pct(cum);
+        row[key + '_ann'] = cum == null ? null : pct(Math.pow(1 + cum, 12 / months) - 1);
+        const baseRow = (by[sym] || {})[ym];
+        row[key === 'r5y' ? 'start_5y' : 'start_10y'] = baseRow ? baseRow.date : null;
+      }
+      return row;
+    });
+  },
+});
+
+dash.calc('growth_long', {
+  title: 'Growth of $10,000 (5Y and 10Y)',
+  description: 'Month-end value of $10,000 invested 60 or 120 months before the latest complete month-end, dividends reinvested, in the chosen currency.',
+  inputs: ['snap'],
+  fn: (snap) => {
+    const monthly = [];
+    (snap || []).forEach((r) => {
+      if (r.symbol && r.date && Number(r.adj_close) > 0) monthly.push({ symbol: String(r.symbol), date: String(r.date).slice(0, 10), adj_close: Number(r.adj_close) });
+    });
+    const p = dash.params();
+    if (p.range !== '5Y' && p.range !== '10Y') return [];
+    const span = p.range === '5Y' ? 60 : 120;
+    const ccy = p.ccy === 'native' ? 'native' : 'CAD';
+    const funds = [
+      ['googl', 'Alphabet', 'GOOGL', true], ['amzn', 'Amazon', 'AMZN', true], ['bte', 'Baytex', 'BTE.TRT', false],
+      ['nvda', 'NVIDIA', 'NVDA', true], ['tsm', 'TSMC', 'TSM', true], ['now', 'ServiceNow', 'NOW', true],
+      ['phys', 'Sprott Gold', 'PHYS.TRT', false], ['wcp', 'Whitecap', 'WCP.TRT', false], ['xeqt', 'XEQT', 'XEQT.TRT', false],
+      ['btc', 'Bitcoin', 'BTC', true], ['eth', 'Ethereum', 'ETH', true],
+    ];
+    const by = {};
+    (monthly || []).forEach((r) => { (by[r.symbol] = by[r.symbol] || {})[r.date.slice(0, 7)] = r; });
+    const fx = by.USDCAD || {};
+    const complete = (d) => {
+      const [y, m, dd] = d.split('-').map(Number);
+      const last = new Date(Date.UTC(y, m, 0)).getUTCDate();
+      for (let k = dd + 1; k <= last; k++) { const wd = new Date(Date.UTC(y, m - 1, k)).getUTCDay(); if (wd !== 0 && wd !== 6) return false; }
+      return true;
+    };
+    const lastComplete = (sym) => {
+      const months = Object.keys(by[sym] || {}).sort();
+      if (!months.length) return null;
+      const lm = months[months.length - 1];
+      return complete(by[sym][lm].date) ? lm : months[months.length - 2] || null;
+    };
+    const ends = funds.map(([, , sym]) => lastComplete(sym)).filter(Boolean).sort();
+    if (!ends.length) return [];
+    const endYm = ends[0];
+    const toN = (ym) => { const [y, m] = ym.split('-').map(Number); return y * 12 + (m - 1); };
+    const toYm = (t) => Math.floor(t / 12) + '-' + String((t % 12) + 1).padStart(2, '0');
+    const val = (sym, usd, ym) => {
+      const r = (by[sym] || {})[ym];
+      if (!r) return null;
+      if (ccy === 'CAD' && usd) return fx[ym] ? r.adj_close * fx[ym].adj_close : null;
+      return r.adj_close;
+    };
+    const out = [];
+    funds.forEach(([id, fund, sym, usd]) => {
+      const startN = toN(endYm) - span;
+      const base = val(sym, usd, toYm(startN));
+      if (base == null) return;
+      for (let t = startN; t <= toN(endYm); t++) {
+        const ym = toYm(t);
+        const v = val(sym, usd, ym);
+        if (v == null) continue;
+        out.push({ id, fund, date: by[sym][ym].date, value: Math.round((v / base) * 10000 * 100) / 100 });
+      }
+    });
+    return out;
+  },
+});
+
+dash.calc('growth_end', {
+  title: 'Ending value of $10,000 (1W to 1Y)',
+  description: 'Each holding\'s last value in the 1W to 1Y growth chart, rounded to the dollar.',
+  inputs: ['growth'],
+  fn: (growth) => ['googl', 'amzn', 'bte', 'nvda', 'tsm', 'now', 'phys', 'wcp', 'xeqt', 'btc', 'eth'].map((id) => {
+    const rows = (growth || []).filter((r) => r.id === id);
+    const last = rows.length ? rows[rows.length - 1].value : null;
+    return { id, value: last == null ? null : Math.round(last), pct: last == null ? null : Math.round((last / 10000 - 1) * 1000) / 10 };
+  }),
+});
+
+dash.calc('growth_long_end', {
+  title: 'Ending value of $10,000 (5Y and 10Y)',
+  description: 'Each holding\'s last month-end value in the 5Y or 10Y growth chart, rounded to the dollar.',
+  inputs: ['growth_long'],
+  fn: (growth) => ['googl', 'amzn', 'bte', 'nvda', 'tsm', 'now', 'phys', 'wcp', 'xeqt', 'btc', 'eth'].map((id) => {
+    const rows = (growth || []).filter((r) => r.id === id);
+    const last = rows.length ? rows[rows.length - 1].value : null;
+    return { id, value: last == null ? null : Math.round(last), pct: last == null ? null : Math.round((last / 10000 - 1) * 1000) / 10 };
+  }),
+});
+</script>
+
+<script>
+window.wlFunds = [
+  { id: 'googl', name: 'Alphabet', tk: 'GOOGL' }, { id: 'amzn', name: 'Amazon', tk: 'AMZN' },
+  { id: 'bte', name: 'Baytex Energy', tk: 'BTE' }, { id: 'nvda', name: 'NVIDIA', tk: 'NVDA' },
+  { id: 'tsm', name: 'TSMC', tk: 'TSM' }, { id: 'now', name: 'ServiceNow', tk: 'NOW' },
+  { id: 'phys', name: 'Sprott Physical Gold', tk: 'PHYS' }, { id: 'wcp', name: 'Whitecap Resources', tk: 'WCP' },
+  { id: 'xeqt', name: 'XEQT', tk: 'XEQT' }, { id: 'btc', name: 'Bitcoin', tk: 'BTC' },
+  { id: 'eth', name: 'Ethereum', tk: 'ETH' },
+];
+window.wlIds = wlFunds.map((f) => f.id);
+window.wlColor = (i) => dash.colors[i % dash.colors.length];
+window.wlDashed = (i) => i >= dash.colors.length;
+window.wlShown = () => { const h = dash.params().hide; const hidden = new Set(Array.isArray(h) ? h : []); return wlIds.filter((id) => !hidden.has(id)); };
+window.ixFmt = {
+  pct: (v) => (v == null ? 'N/A' : (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toLocaleString('en-CA', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%'),
+  money: (v) => (v == null ? 'N/A' : '$' + Math.round(v).toLocaleString('en-CA')),
+  date: (d) => (d ? d3.utcFormat('%b %-d, %Y')(d3.utcParse('%Y-%m-%d')(d)) : '—'),
+};
+
+document.querySelectorAll('[data-sw]').forEach((el) => {
+  const i = Number(el.dataset.sw);
+  el.style.background = wlColor(i);
+  el.style.color = wlColor(i);
+  if (wlDashed(i)) el.classList.add('dashed');
+});
+document.querySelectorAll('[data-ccy]').forEach((b) => b.addEventListener('click', () => dash.setParams({ ccy: b.dataset.ccy })));
+document.querySelectorAll('[data-range]').forEach((b) => b.addEventListener('click', () => dash.setParams({ range: b.dataset.range })));
+document.querySelectorAll('[data-units]').forEach((b) => b.addEventListener('click', () => dash.setParams({ units: b.dataset.units })));
+document.querySelectorAll('[data-scale]').forEach((b) => b.addEventListener('click', () => dash.setParams({ scale: b.dataset.scale })));
+document.querySelectorAll('.ix-chip[data-fund]').forEach((b) => b.addEventListener('click', () => {
+  const shown = new Set(wlShown());
+  if (shown.has(b.dataset.fund)) shown.delete(b.dataset.fund); else shown.add(b.dataset.fund);
+  dash.setParams({ hide: wlIds.filter((id) => !shown.has(id)) });
+}));
+document.querySelectorAll('[data-show]').forEach((b) => b.addEventListener('click', () => dash.setParams({ hide: b.dataset.show === 'all' ? [] : wlIds.slice() })));
+dash.onData(() => {
+  const p = dash.params();
+  const ccy = p.ccy === 'native' ? 'native' : 'CAD';
+  const range = p.range || '1Y';
+  const scale = p.scale === 'log' ? 'log' : 'linear';
+  const shown = new Set(wlShown());
+  document.querySelectorAll('[data-ccy]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.ccy === ccy)));
+  document.querySelectorAll('[data-range]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.range === range)));
+  document.querySelectorAll('[data-units]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.units === (p.units === 'pct' ? 'pct' : 'usd'))));
+  document.querySelectorAll('[data-scale]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.scale === scale)));
+  document.querySelectorAll('.ix-chip[data-fund]').forEach((b) => b.setAttribute('aria-pressed', String(shown.has(b.dataset.fund))));
+});
+
+dash.draw('ccyLabel', (el) => {
+  el.textContent = dash.params().ccy === 'native' ? 'each holding\'s own currency' : 'CAD';
+});
+
+dash.draw('asOf', (el) => {
+  const r = dash.data('returns');
+  el.textContent = r.status === 'ok' && r.data && r.data.length ? ixFmt.date(r.data[0].as_of) : '—';
+});
+
+const ixLongDate = (field) => (el) => {
+  const r = dash.data('long_returns');
+  const row = r.status === 'ok' && r.data ? r.data.find((d) => d.id === 'googl') : null;
+  el.textContent = row && row[field] ? ixFmt.date(row[field]) : '—';
+};
+dash.draw('longEnd', ixLongDate('long_end'));
+dash.draw('start5y', ixLongDate('start_5y'));
+dash.draw('start10y', ixLongDate('start_10y'));
+
+dash.draw('start1y', (el) => {
+  const r = dash.data('returns');
+  const row = r.status === 'ok' && r.data ? r.data.find((d) => d.start_1y) : null;
+  el.textContent = row ? ixFmt.date(row.start_1y) : '—';
+});
+
+dash.draw('returnsSub', (el) => {
+  el.textContent = dash.params().ccy === 'native'
+    ? 'US-listed names and crypto in USD; TSX-listed names in CAD. Best return in each column is highlighted.'
+    : 'All holdings in Canadian dollars. Best return in each column is highlighted.';
+});
+
+dash.draw('takeaway', (el) => {
+  const r = dash.data('returns');
+  el.classList.toggle('dash-skeleton', r.status === 'loading');
+  if (r.status !== 'ok' || !r.data || !r.data.length) {
+    el.textContent = r.status === 'error' ? 'The saved daily prices didn\'t load.' : '—';
+    return;
+  }
+  const rows = r.data.filter((d) => d.r1y != null).sort((a, b) => b.r1y - a.r1y);
+  if (rows.length < 2) { el.textContent = 'Not enough history yet to compare the past year.'; return; }
+  const top = rows[0], low = rows[rows.length - 1];
+  const num = (row) => {
+    const s = document.createElement('span');
+    s.dataset.source = 'returns'; s.dataset.field = 'r1y'; s.dataset.where = 'id=' + row.id;
+    s.textContent = ixFmt.pct(row.r1y);
+    return s;
+  };
+  const ccy = dash.params().ccy === 'native' ? ' in its own currency' : ' in CAD';
+  el.replaceChildren(
+    document.createTextNode(top.fund + ' led the past year with '), num(top),
+    document.createTextNode(ccy + ', and ' + low.fund + ' trailed at '), num(low),
+    document.createTextNode('.'),
+  );
+});
+
+dash.draw('returnsBody', (tbody) => {
+  const r = dash.data('returns');
+  const lr = dash.data('long_returns');
+  const cols = ['r1d', 'r1w', 'r1m', 'r3m', 'r6m', 'r1y', 'r5y', 'r5y_ann', 'r10y', 'r10y_ann'];
+  const longCols = ['r5y', 'r5y_ann', 'r10y', 'r10y_ann'];
+  if (r.status === 'error' || (r.status === 'ok' && (!r.data || !r.data.length))) {
+    const tr = document.createElement('tr');
+    const td = document.createElement('td');
+    td.colSpan = cols.length + 1;
+    td.className = 'ix-na';
+    td.textContent = r.status === 'error' ? 'Couldn\'t load the saved daily prices.' : 'No daily prices saved yet. Run the refresh script (see README) to add them.';
+    tr.appendChild(td);
+    tbody.replaceChildren(tr);
+    return;
+  }
+  const data = r.status === 'ok' ? r.data : wlFunds.map((f) => ({ id: f.id, fund: f.name }));
+  const longRow = (id) => (lr.status === 'ok' && lr.data ? lr.data.find((x) => x.id === id) : null);
+  const cell = (d, c) => (longCols.includes(c) ? (longRow(d.id) || {})[c] : d[c]);
+  const ready = (c) => (longCols.includes(c) ? lr.status === 'ok' && lr.data && lr.data.length > 0 : r.status === 'ok');
+  const best = {};
+  cols.forEach((c) => {
+    if (!ready(c)) return;
+    const vals = data.map((d) => cell(d, c)).filter((v) => v != null);
+    if (vals.length > 1) best[c] = Math.max(...vals);
+  });
+  const trs = data.map((d) => {
+    const i = wlIds.indexOf(d.id);
+    const tr = document.createElement('tr');
+    tr.dataset.key = d.id;
+    const name = document.createElement('td');
+    const wrap = document.createElement('div');
+    wrap.className = 'ix-fund';
+    const sw = document.createElement('span');
+    sw.className = 'ix-sw' + (wlDashed(i) ? ' dashed' : '');
+    sw.style.background = wlColor(i);
+    sw.style.color = wlColor(i);
+    const label = document.createElement('span');
+    label.textContent = d.fund;
+    const tk = document.createElement('small');
+    tk.textContent = (wlFunds[i] ? wlFunds[i].tk : '') + (r.status === 'ok' && d.currency ? ' · ' + d.currency : '');
+    wrap.append(sw, label, tk);
+    name.appendChild(wrap);
+    tr.appendChild(name);
+    cols.forEach((c) => {
+      const td = document.createElement('td');
+      if (c === 'r5y' || c === 'r10y') td.className = 'ix-split';
+      if (!ready(c)) {
+        const failed = longCols.includes(c) && (lr.status === 'error' || (lr.status === 'ok' && (!lr.data || !lr.data.length)));
+        td.textContent = failed ? 'N/A' : '—';
+        td.classList.add('ix-na');
+        tr.appendChild(td);
+        return;
+      }
+      const v = cell(d, c);
+      const span = document.createElement('span');
+      span.textContent = ixFmt.pct(v);
+      if (v == null) span.className = 'ix-na';
+      else if (best[c] != null && v === best[c]) span.className = 'ix-best';
+      else if (v < 0) span.className = 'ix-neg';
+      td.appendChild(span);
+      tr.appendChild(td);
+    });
+    return tr;
+  });
+  tbody.replaceChildren(...trs);
+});
+
+dash.draw('flags', () => {
+  const lr = dash.data('long_returns');
+  const failed = lr.status === 'error' || (lr.status === 'ok' && (!lr.data || !lr.data.length));
+  document.querySelectorAll('#long-note').forEach((p) => { p.hidden = failed; });
+  document.querySelectorAll('#long-error').forEach((p) => { p.hidden = !failed; });
+});
+
+dash.draw('missingList', (el) => {
+  const r = dash.data('returns');
+  const lr = dash.data('long_returns');
+  const names = [];
+  if (r.status === 'ok' && r.data && r.data.length) r.data.forEach((d) => { if (d.r1d == null && d.r1y == null) names.push(d.fund); });
+  if (lr.status === 'ok' && lr.data && lr.data.length) lr.data.forEach((d) => { if (d.r5y == null && d.id !== 'xeqt' && !names.includes(d.fund)) names.push(d.fund + ' (5Y and 10Y)'); });
+  el.textContent = names.length ? names.join(', ') : '—';
+  document.querySelectorAll('#missing-note').forEach((p) => { p.hidden = !names.length; });
+});
+
+dash.draw('growthSub', (el) => {
+  const p = dash.params();
+  const labels = { '1W': '1 week', '1M': '1 month', '3M': '3 months', '6M': '6 months', '1Y': '1 year', '5Y': '5 years', '10Y': '10 years' };
+  const long = p.range === '5Y' || p.range === '10Y';
+  el.textContent = 'Past ' + (labels[p.range] || '1 year') + (long ? ' to the latest month-end, monthly points' : '') + ', dividends reinvested, in ' + (p.ccy === 'native' ? 'each holding\'s own currency' : 'CAD') + '. Click a holding to show or hide it.';
+});
+
+dash.draw('growthEnd', (el) => {
+  const range = dash.params().range;
+  const src = range === '5Y' || range === '10Y' ? 'growth_long_end' : 'growth_end';
+  ['source', 'field', 'where'].forEach((k) => { delete el.dataset[k]; });
+  const g = dash.data(src);
+  el.classList.toggle('dash-skeleton', g.status === 'loading');
+  if (g.status !== 'ok' || !g.data) { el.textContent = '—'; return; }
+  const row = g.data.find((d) => d.id === el.dataset.fund);
+  if (!row || row.value == null) { el.textContent = 'N/A'; return; }
+  const mk = (field, text, cls) => { const s = document.createElement('span'); s.dataset.source = src; s.dataset.field = field; s.dataset.where = 'id=' + row.id; s.textContent = text; if (cls) s.className = cls; return s; };
+  el.replaceChildren(mk('value', ixFmt.money(row.value)), document.createTextNode(' '), mk('pct', ixFmt.pct(row.pct), 'ix-pct' + (row.pct < 0 ? ' ix-neg' : '')));
+});
+
+dash.draw('growthChart', (el) => {
+  const p = dash.params();
+  const long = p.range === '5Y' || p.range === '10Y';
+  const g = dash.data(long ? 'growth_long' : 'growth');
+  el.classList.toggle('dash-skeleton', g.status === 'loading');
+  const empty = (text) => { const msg = document.createElement('div'); msg.className = 'ix-empty'; msg.textContent = text; el.replaceChildren(msg); };
+  if (g.status !== 'ok') {
+    if (g.status === 'error') empty(long ? 'Couldn\'t load monthly prices from Alpha Vantage.' : 'Couldn\'t load prices for the chart.');
+    else el.replaceChildren();
+    return;
+  }
+  const rows = g.data || [];
+  if (!rows.length) { empty('Not enough price history for this period.'); return; }
+  const shown = new Set(wlShown());
+  if (!shown.size) { empty('Pick at least one holding above to chart it.'); return; }
+  const parse = d3.utcParse('%Y-%m-%d');
+  const groups = wlIds.map((id, k) => ({ id, k, fund: (wlFunds[k] || {}).name, pts: rows.filter((r) => r.id === id).map((r) => ({ t: parse(r.date), v: r.value })) }))
+    .filter((s) => s.pts.length && shown.has(s.id));
+  if (!groups.length) { empty('No data for the selected holdings in this period.'); return; }
+  const W = Math.max(280, el.clientWidth);
+  const H = 340;
+  const all = groups.flatMap((s) => s.pts);
+  const x = d3.scaleUtc().domain(d3.extent(all, (q) => q.t));
+  const lo = Math.min(d3.min(all, (q) => q.v), 10000), hi = Math.max(d3.max(all, (q) => q.v), 10000);
+  const log = p.scale === 'log';
+  const y = log ? d3.scaleLog().domain([lo * 0.95, hi * 1.05]) : d3.scaleLinear().domain([lo - (hi - lo) * 0.06, hi + (hi - lo) * 0.06]).nice();
+  const pctAxis = dash.params().units === 'pct';
+  const yFmt = (v) => { if (!pctAxis) return '$' + d3.format(',.0f')(v); const c = Math.round((v / 10000 - 1) * 1000) / 10; return c === 0 ? '0%' : d3.format('+,.1~f')(c) + '%'; };
+  let yTicks = y.ticks(log ? 6 : 5);
+  if (yTicks.length > 7) { const step = Math.ceil(yTicks.length / 6); yTicks = yTicks.filter((v, i) => i % step === 0); }
+  const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
+    .attr('aria-label', 'Line chart of the value of $10,000 invested in each selected holding over the chosen period');
+  el.replaceChildren(svg.node());
+  const probe = svg.append('g').attr('class', 'tick').selectAll('text').data(yTicks).join('text').text(yFmt);
+  const left = Math.ceil(d3.max(probe.nodes(), (n) => n.getComputedTextLength()) || 50) + 14;
+  svg.selectAll('g.tick').remove();
+  const M = { top: 10, right: 16, bottom: 28, left };
+  x.range([M.left, W - M.right]);
+  y.range([H - M.bottom, M.top]);
+  const span = x.domain()[1] - x.domain()[0];
+  const xFmt = span <= 100 * 864e5 ? d3.utcFormat('%b %-d') : span <= 800 * 864e5 ? d3.utcFormat('%b %Y') : d3.utcFormat('%Y');
+  const nx = Math.max(2, Math.min(7, Math.floor((W - M.left - M.right) / 90)));
+  svg.append('g').attr('transform', `translate(0,${H - M.bottom})`).call(d3.axisBottom(x).ticks(nx).tickFormat(xFmt).tickSizeOuter(0));
+  svg.append('g').attr('transform', `translate(${M.left},0)`).call(d3.axisLeft(y).tickValues(yTicks).tickFormat(yFmt).tickSize(-(W - M.left - M.right)))
+    .call((a) => a.select('.domain').remove());
+  svg.append('line').attr('x1', M.left).attr('x2', W - M.right).attr('y1', y(10000)).attr('y2', y(10000))
+    .style('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '4 4');
+  const line = d3.line().x((q) => x(q.t)).y((q) => y(q.v));
+  svg.append('g').selectAll('path').data(groups).join('path').attr('d', (s) => line(s.pts)).attr('fill', 'none')
+    .attr('stroke-width', 2).attr('stroke-dasharray', (s) => (wlDashed(s.k) ? '6 3' : null)).style('stroke', (s) => wlColor(s.k));
+  const rule = svg.append('line').attr('y1', M.top).attr('y2', H - M.bottom).style('stroke', 'var(--cds-chart-axis)').style('opacity', 0);
+  const dots = svg.append('g').selectAll('circle').data(groups).join('circle').attr('r', 4).style('fill', (s) => wlColor(s.k)).style('opacity', 0);
+  const tip = document.createElement('div');
+  tip.className = 'ix-tip';
+  tip.hidden = true;
+  el.appendChild(tip);
+  const bis = d3.bisector((q) => q.t).right;
+  const at = (s, t) => { const i = bis(s.pts, t) - 1; return i >= 0 ? s.pts[i] : null; };
+  const move = (event) => {
+    const [mx] = d3.pointer(event, svg.node());
+    const scale = svg.node().getBoundingClientRect().width / W || 1;
+    const t = x.invert(Math.max(M.left, Math.min(W - M.right, mx)));
+    const ref = groups.map((s) => at(s, t)).filter(Boolean);
+    if (!ref.length) return;
+    const tt = d3.max(ref, (q) => q.t);
+    rule.attr('x1', x(tt)).attr('x2', x(tt)).style('opacity', 1);
+    dots.each(function (s) { const q = at(s, tt); d3.select(this).attr('cx', x(tt)).attr('cy', q ? y(q.v) : -10).style('opacity', q ? 1 : 0); });
+    const head = document.createElement('div');
+    head.className = 'd';
+    head.textContent = d3.utcFormat('%b %-d, %Y')(tt);
+    const lines = groups.map((s) => ({ s, q: at(s, tt) })).sort((a, b) => ((b.q ? b.q.v : -1) - (a.q ? a.q.v : -1))).map(({ s, q }) => {
+      const r = document.createElement('div');
+      r.className = 'r';
+      const a = document.createElement('span');
+      const sw = document.createElement('span');
+      sw.className = 'ix-sw' + (wlDashed(s.k) ? ' dashed' : '');
+      sw.style.background = wlColor(s.k);
+      sw.style.color = wlColor(s.k);
+      a.append(sw, document.createTextNode(s.fund || s.id));
+      const b = document.createElement('span');
+      b.textContent = q ? ixFmt.money(q.v) + '  ' + ixFmt.pct(Math.round((q.v / 10000 - 1) * 1000) / 10) : 'N/A';
+      r.append(a, b);
+      return r;
+    });
+    tip.replaceChildren(head, ...lines);
+    tip.hidden = false;
+    const px = x(tt) * scale;
+    const w = tip.offsetWidth;
+    const boxW = el.clientWidth;
+    tip.style.left = Math.max(0, Math.min(boxW - w, px + 12 + w > boxW ? px - w - 12 : px + 12)) + 'px';
+    tip.style.top = '8px';
+  };
+  const leave = () => { tip.hidden = true; rule.style('opacity', 0); dots.style('opacity', 0); };
+  svg.append('rect').attr('x', M.left).attr('y', M.top).attr('width', W - M.left - M.right).attr('height', H - M.top - M.bottom)
+    .attr('fill', 'transparent').style('touch-action', 'pan-y')
+    .on('pointermove', move).on('pointerdown', move).on('pointerleave', leave);
+});
+</script>
+
+<script>
+const rlFunds = [
+  ['googl', 'Alphabet', 'GOOGL', true], ['amzn', 'Amazon', 'AMZN', true], ['bte', 'Baytex Energy', 'BTE.TRT', false],
+  ['nvda', 'NVIDIA', 'NVDA', true], ['tsm', 'TSMC', 'TSM', true], ['now', 'ServiceNow', 'NOW', true],
+  ['phys', 'Sprott Physical Gold', 'PHYS.TRT', false], ['wcp', 'Whitecap Resources', 'WCP.TRT', false], ['xeqt', 'XEQT', 'XEQT.TRT', false],
+  ['btc', 'Bitcoin', 'BTC', true], ['eth', 'Ethereum', 'ETH', true],
+];
+const rlToN = (ym) => { const [y, m] = ym.split('-').map(Number); return y * 12 + (m - 1); };
+const rlToYm = (t) => Math.floor(t / 12) + '-' + String((t % 12) + 1).padStart(2, '0');
+const rlCpiBy = (cpi) => {
+  const out = { CA: {}, US: {} };
+  (cpi || []).forEach((r) => { const v = Number(r.cpi); if (out[r.country] && r.month && v > 0) out[r.country][String(r.month).slice(0, 7)] = v; });
+  return out;
+};
+const rlPrep = (snap, cpi, ccy) => {
+  const by = {};
+  (snap || []).forEach((r) => {
+    const v = Number(r.adj_close);
+    if (r.symbol && r.date && v > 0) (by[String(r.symbol)] = by[String(r.symbol)] || {})[String(r.date).slice(0, 7)] = { date: String(r.date).slice(0, 10), adj_close: v };
+  });
+  const fx = by.USDCAD || {};
+  const cp = rlCpiBy(cpi);
+  const complete = (d) => {
+    const [y, m, dd] = d.split('-').map(Number);
+    const last = new Date(Date.UTC(y, m, 0)).getUTCDate();
+    for (let k = dd + 1; k <= last; k++) { const wd = new Date(Date.UTC(y, m - 1, k)).getUTCDay(); if (wd !== 0 && wd !== 6) return false; }
+    return true;
+  };
+  const lastComplete = (sym) => {
+    const months = Object.keys(by[sym] || {}).sort();
+    if (!months.length) return null;
+    const lm = months[months.length - 1];
+    return complete(by[sym][lm].date) ? lm : months[months.length - 2] || null;
+  };
+  const ends = rlFunds.map(([, , sym]) => lastComplete(sym)).filter(Boolean);
+  const countries = ccy === 'native' ? ['CA', 'US'] : ['CA'];
+  countries.forEach((c) => { const ms = Object.keys(cp[c]).sort(); if (ms.length) ends.push(ms[ms.length - 1]); else ends.push('0000-00'); });
+  ends.sort();
+  const endYm = ends.length && ends[0] !== '0000-00' ? ends[0] : null;
+  const val = (sym, usd, ym) => {
+    const r = (by[sym] || {})[ym];
+    if (!r) return null;
+    if (ccy === 'CAD' && usd) return fx[ym] ? r.adj_close * fx[ym].adj_close : null;
+    return r.adj_close;
+  };
+  const cpiOf = (usd, ym) => (ccy === 'native' && usd ? cp.US : cp.CA)[ym] || null;
+  return { by, endYm, val, cpiOf };
+};
+
+dash.calc('inflation', {
+  title: 'Consumer price inflation, Canada and US',
+  description: 'Rise in the all-items CPI from December 2019 to the latest month, its yearly rate, the yearly rate from December 2016 to December 2019, and what $10,000 of December 2019 prices costs now.',
+  inputs: ['cpi'],
+  fn: (cpi) => {
+    const cp = rlCpiBy(cpi);
+    const pct = (x) => (x == null || !isFinite(x) ? null : Math.round(x * 1000) / 10);
+    return [['CA', 'Canada'], ['US', 'United States']].map(([country, label]) => {
+      const ms = Object.keys(cp[country]).sort();
+      const end = ms[ms.length - 1];
+      const base = cp[country]['2019-12'], pre = cp[country]['2016-12'], last = end ? cp[country][end] : null;
+      const months = end ? rlToN(end) - rlToN('2019-12') : 0;
+      const since = base && last ? last / base - 1 : null;
+      return {
+        country, label, end_month: end || null,
+        since2020: pct(since),
+        since2020_ann: since == null || months <= 0 ? null : pct(Math.pow(1 + since, 12 / months) - 1),
+        pre2020_ann: base && pre ? pct(Math.pow(base / pre, 1 / 3) - 1) : null,
+        need: since == null ? null : Math.round(10000 * (1 + since)),
+      };
+    });
+  },
+});
+
+dash.calc('real_returns', {
+  title: 'Nominal and inflation-adjusted total returns',
+  description: 'Month-end total returns since December 2019, over 5 years and over 10 years, before and after dividing out the rise in CPI (Canada CPI in CAD view; US CPI for USD holdings in native view). Share of gain from inflation is the CPI rise since December 2019 divided by the nominal gain, capped at 100%.',
+  inputs: ['snap', 'cpi'],
+  fn: (snap, cpi) => {
+    const ccy = dash.params().ccy === 'native' ? 'native' : 'CAD';
+    const { by, endYm, val, cpiOf } = rlPrep(snap, cpi, ccy);
+    if (!endYm) return [];
+    const pct = (x) => (x == null || !isFinite(x) ? null : Math.round(x * 1000) / 10);
+    return rlFunds.map(([id, fund, sym, usd]) => {
+      const end = val(sym, usd, endYm), cEnd = cpiOf(usd, endYm);
+      const row = { id, fund, cpi: ccy === 'native' && usd ? 'US' : 'Canada', end_month: endYm };
+      const calc = (baseYm) => {
+        const b = val(sym, usd, baseYm), cb = cpiOf(usd, baseYm);
+        if (end == null || b == null || !cEnd || !cb) return [null, null, null];
+        const nom = end / b;
+        return [nom - 1, nom / (cEnd / cb) - 1, cEnd / cb - 1];
+      };
+      const [n20, r20, cpi20] = calc('2019-12');
+      const [n5, r5] = calc(rlToYm(rlToN(endYm) - 60));
+      const [n10, r10] = calc(rlToYm(rlToN(endYm) - 120));
+      row.n2020 = pct(n20); row.r2020 = pct(r20);
+      row.gap2020 = row.n2020 == null || row.r2020 == null ? null : Math.round((row.n2020 - row.r2020) * 10) / 10;
+      row.infl_share2020 = n20 == null || n20 <= 0 ? null : Math.round(Math.min(cpi20 / n20, 1) * 100);
+      row.n5y = pct(n5); row.r5y = pct(r5);
+      row.n10y = pct(n10); row.r10y = pct(r10);
+      row.r10y_ann = r10 == null ? null : pct(Math.pow(1 + r10, 1 / 10) - 1);
+      return row;
+    });
+  },
+});
+
+dash.calc('real_growth', {
+  title: 'Growth of $10,000, nominal vs inflation-adjusted',
+  description: 'Month-end value of $10,000 in the chosen holding from December 2019, or 60 or 120 months before the latest month-end: nominal, divided by the CPI rise (in start-of-period dollars), and the amount needed just to match CPI.',
+  inputs: ['snap', 'cpi'],
+  fn: (snap, cpi) => {
+    const p = dash.params();
+    const ccy = p.ccy === 'native' ? 'native' : 'CAD';
+    const f = rlFunds.find((x) => x[0] === p.rlFund) || rlFunds.find((x) => x[0] === 'xeqt');
+    const [id, fund, sym, usd] = f;
+    const { by, endYm, val, cpiOf } = rlPrep(snap, cpi, ccy);
+    if (!endYm) return [];
+    const startYm = p.rlRange === '5Y' ? rlToYm(rlToN(endYm) - 60) : p.rlRange === '10Y' ? rlToYm(rlToN(endYm) - 120) : '2019-12';
+    const b = val(sym, usd, startYm), cb = cpiOf(usd, startYm);
+    if (b == null || !cb) return [];
+    const out = [];
+    for (let t = rlToN(startYm); t <= rlToN(endYm); t++) {
+      const ym = rlToYm(t);
+      const v = val(sym, usd, ym), c = cpiOf(usd, ym);
+      if (v == null || !c) continue;
+      const nominal = 10000 * v / b;
+      out.push({ id, fund, date: by[sym][ym].date, nominal: Math.round(nominal * 100) / 100, real: Math.round(nominal * cb / c * 100) / 100, hurdle: Math.round(10000 * c / cb * 100) / 100 });
+    }
+    return out;
+  },
+});
+
+dash.calc('real_growth_end', {
+  title: 'Latest values on the inflation chart',
+  description: 'Last month-end on the inflation chart: nominal value, the amount needed to keep pace with CPI, nominal minus that amount (real gain in today\'s dollars), and the inflation-adjusted return.',
+  inputs: ['real_growth'],
+  fn: (rows) => {
+    if (!rows || !rows.length) return [];
+    const last = rows[rows.length - 1];
+    return [{ id: last.id, fund: last.fund, date: last.date, start: rows[0].date, nominal: Math.round(last.nominal), hurdle: Math.round(last.hurdle), real_gain: Math.round(last.nominal - last.hurdle), real_pct: Math.round((last.real / 10000 - 1) * 1000) / 10 }];
+  },
+});
+
+document.querySelectorAll('[data-rlsw]').forEach((el) => {
+  el.style.color = el.dataset.rlsw === 'ref' ? 'var(--cds-text-secondary)' : dash.colors[Number(el.dataset.rlsw)];
+});
+document.querySelectorAll('#rl-pick').forEach((sel) => sel.addEventListener('change', () => dash.setParams({ rlFund: sel.value })));
+document.querySelectorAll('[data-rlrange]').forEach((b) => b.addEventListener('click', () => dash.setParams({ rlRange: b.dataset.rlrange })));
+dash.onData(() => {
+  const p = dash.params();
+  const range = p.rlRange === '5Y' || p.rlRange === '10Y' ? p.rlRange : '2020';
+  document.querySelectorAll('[data-rlrange]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.rlrange === range)));
+  document.querySelectorAll('#rl-pick').forEach((sel) => { sel.value = p.rlFund || 'xeqt'; });
+});
+
+const rlInfl = (field, fmt) => (el) => {
+  const g = dash.data('inflation');
+  el.classList.toggle('dash-skeleton', g.status === 'loading');
+  const row = g.status === 'ok' && g.data ? g.data.find((d) => d.country === 'CA') : null;
+  el.textContent = row && row[field] != null ? fmt(row[field]) : (g.status === 'loading' ? '' : '—');
+};
+dash.draw('rlSince', rlInfl('since2020', ixFmt.pct));
+dash.draw('rlAnn', rlInfl('since2020_ann', ixFmt.pct));
+dash.draw('rlPre', rlInfl('pre2020_ann', ixFmt.pct));
+dash.draw('rlNeed', rlInfl('need', ixFmt.money));
+dash.draw('rlCpiEnd', (el) => {
+  const g = dash.data('inflation');
+  const row = g.status === 'ok' && g.data ? g.data.find((d) => d.country === 'CA') : null;
+  el.textContent = row && row.end_month ? d3.utcFormat('%B %Y')(d3.utcParse('%Y-%m')(row.end_month)) : '—';
+});
+
+dash.draw('rlTakeaway', (el) => {
+  const g = dash.data('real_returns');
+  el.classList.toggle('dash-skeleton', g.status === 'loading');
+  const rows = g.status === 'ok' && g.data ? g.data.filter((d) => d.n2020 != null && d.r2020 != null) : [];
+  if (!rows.length) { el.textContent = g.status === 'error' ? 'Couldn\'t load the month-end prices or CPI.' : '—'; return; }
+  const below = rows.filter((d) => d.n2020 > 0 && d.r2020 <= 0);
+  const top = rows.slice().sort((a, b) => b.r2020 - a.r2020)[0];
+  const ref = rows.find((d) => d.id === 'xeqt') || rows[0];
+  const num = (row, field, fmt) => { const s = document.createElement('span'); s.dataset.source = 'real_returns'; s.dataset.field = field; s.dataset.where = 'id=' + row.id; s.textContent = fmt(row[field]); return s; };
+  const parts = [document.createTextNode('Since the end of 2019, ' + ref.fund + ' returned '), num(ref, 'n2020', ixFmt.pct),
+    document.createTextNode(' in dollars but '), num(ref, 'r2020', ixFmt.pct),
+    document.createTextNode(' after inflation, so about '), num(ref, 'infl_share2020', (v) => v + '%'),
+    document.createTextNode(' of its dollar gain only kept up with rising prices. ' + top.fund + ' leads after inflation at '), num(top, 'r2020', ixFmt.pct), document.createTextNode('.')];
+  if (below.length) parts.push(document.createTextNode(' ' + below.map((d) => d.fund).join(', ') + ' rose in dollars but lost buying power.'));
+  el.replaceChildren(...parts);
+});
+
+dash.draw('rlTableSub', (el) => {
+  const g = dash.data('real_returns');
+  const row = g.status === 'ok' && g.data && g.data.length ? g.data[0] : null;
+  const end = row ? d3.utcFormat('%B %Y')(d3.utcParse('%Y-%m')(row.end_month)) : 'the latest month-end';
+  el.textContent = 'To ' + end + ', ' + (dash.params().ccy === 'native' ? 'each holding in its own currency, deflated by that country’s CPI.' : 'in CAD, deflated by Canada’s CPI.') + ' Best real return in each column is highlighted.';
+});
+
+dash.draw('rlBody', (tbody) => {
+  const g = dash.data('real_returns');
+  const cols = ['n2020', 'r2020', 'infl_share2020', 'n5y', 'r5y', 'n10y', 'r10y', 'r10y_ann'];
+  if (g.status === 'error' || (g.status === 'ok' && (!g.data || !g.data.length))) {
+    const tr = document.createElement('tr'); const td = document.createElement('td');
+    td.colSpan = cols.length + 1; td.className = 'ix-na';
+    td.textContent = g.status === 'error' ? 'Couldn\'t load the month-end prices or CPI.' : 'No month-end prices or CPI came back yet.';
+    tr.appendChild(td); tbody.replaceChildren(tr); return;
+  }
+  const ok = g.status === 'ok';
+  const data = ok ? g.data : wlFunds.map((f) => ({ id: f.id, fund: f.name }));
+  const best = {};
+  if (ok) ['r2020', 'r5y', 'r10y', 'r10y_ann'].forEach((c) => { const v = data.map((d) => d[c]).filter((x) => x != null); if (v.length > 1) best[c] = Math.max(...v); });
+  tbody.replaceChildren(...data.map((d) => {
+    const i = wlIds.indexOf(d.id);
+    const tr = document.createElement('tr'); tr.dataset.key = d.id;
+    const name = document.createElement('td'); const wrap = document.createElement('div'); wrap.className = 'ix-fund';
+    const sw = document.createElement('span'); sw.className = 'ix-sw' + (wlDashed(i) ? ' dashed' : ''); sw.style.background = wlColor(i); sw.style.color = wlColor(i);
+    const label = document.createElement('span'); label.textContent = d.fund;
+    const tk = document.createElement('small'); tk.textContent = (wlFunds[i] ? wlFunds[i].tk : '') + (d.cpi ? ' · ' + d.cpi + ' CPI' : '');
+    wrap.append(sw, label, tk); name.appendChild(wrap); tr.appendChild(name);
+    cols.forEach((c) => {
+      const td = document.createElement('td');
+      if (c === 'n5y' || c === 'n10y') td.className = 'ix-split';
+      const span = document.createElement('span');
+      if (!ok) { span.textContent = '—'; span.className = 'ix-na'; td.appendChild(span); tr.appendChild(td); return; }
+      const v = d[c];
+      span.textContent = c === 'infl_share2020' ? (v == null ? 'N/A' : v >= 100 ? 'All of it' : v + '%') : ixFmt.pct(v);
+      if (v == null) span.className = 'ix-na';
+      else if (best[c] != null && v === best[c]) span.className = 'ix-best';
+      else if (c !== 'infl_share2020' && v < 0) span.className = 'ix-neg';
+      td.appendChild(span); tr.appendChild(td);
+    });
+    return tr;
+  }));
+});
+
+const rlEnd = (field, fmt) => (el) => {
+  const g = dash.data('real_growth_end');
+  el.classList.toggle('dash-skeleton', g.status === 'loading');
+  const row = g.status === 'ok' && g.data && g.data.length ? g.data[0] : null;
+  el.textContent = row && row[field] != null ? fmt(row[field]) : (g.status === 'loading' ? '' : (g.status === 'ok' ? 'N/A' : '—'));
+  el.classList.toggle('ix-neg', !!row && row[field] < 0 && (field === 'real_gain' || field === 'real_pct'));
+};
+dash.draw('rgNominal', rlEnd('nominal', ixFmt.money));
+dash.draw('rgHurdle', rlEnd('hurdle', ixFmt.money));
+dash.draw('rgGain', rlEnd('real_gain', (v) => (v < 0 ? '−' : '') + ixFmt.money(Math.abs(v))));
+dash.draw('rgReal', rlEnd('real_pct', ixFmt.pct));
+
+dash.draw('rlGrowthSub', (el) => {
+  const p = dash.params();
+  const f = wlFunds.find((x) => x.id === (p.rlFund || 'xeqt')) || wlFunds[8];
+  const range = p.rlRange === '5Y' ? 'over the past 5 years' : p.rlRange === '10Y' ? 'over the past 10 years' : 'from the end of 2019';
+  const usd = ['googl', 'amzn', 'nvda', 'tsm', 'now', 'btc', 'eth'].includes(f.id);
+  el.textContent = '$10,000 in ' + f.name + ' ' + range + ', month-end closes with dividends reinvested, in ' + (p.ccy === 'native' && usd ? 'USD against US CPI.' : 'CAD against Canada’s CPI.') + ' The gap between the top two lines is what inflation took.';
+});
+
+dash.draw('rlChart', (el) => {
+  const g = dash.data('real_growth');
+  el.classList.toggle('dash-skeleton', g.status === 'loading');
+  const empty = (text) => { const msg = document.createElement('div'); msg.className = 'ix-empty'; msg.textContent = text; el.replaceChildren(msg); };
+  if (g.status !== 'ok') { if (g.status === 'error') empty('Couldn\'t load the month-end prices or CPI for this chart.'); else el.replaceChildren(); return; }
+  const rows = g.data || [];
+  if (!rows.length) { empty('This holding doesn\'t have month-end prices back that far. Try a shorter period.'); return; }
+  const parse = d3.utcParse('%Y-%m-%d');
+  const pts = rows.map((r) => ({ t: parse(r.date), n: r.nominal, r: r.real, h: r.hurdle }));
+  const W = Math.max(280, el.clientWidth), H = 340;
+  const x = d3.scaleUtc().domain(d3.extent(pts, (q) => q.t));
+  const lo = d3.min(pts, (q) => Math.min(q.n, q.r, q.h, 10000)), hi = d3.max(pts, (q) => Math.max(q.n, q.r, q.h, 10000));
+  const log = dash.params().scale === 'log';
+  const y = log ? d3.scaleLog().domain([lo * 0.95, hi * 1.05]) : d3.scaleLinear().domain([lo - (hi - lo) * 0.06, hi + (hi - lo) * 0.06]).nice();
+  const yFmt = (v) => '$' + d3.format(',.0f')(v);
+  let yTicks = y.ticks(log ? 6 : 5);
+  if (yTicks.length > 7) { const step = Math.ceil(yTicks.length / 6); yTicks = yTicks.filter((v, i) => i % step === 0); }
+  const svg = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
+    .attr('aria-label', 'Line chart of $10,000 in the chosen holding: nominal value, inflation-adjusted value, and the amount needed to keep pace with consumer prices');
+  el.replaceChildren(svg.node());
+  const probe = svg.append('g').attr('class', 'tick').selectAll('text').data(yTicks).join('text').text(yFmt);
+  const left = Math.ceil(d3.max(probe.nodes(), (n) => n.getComputedTextLength()) || 50) + 14;
+  svg.selectAll('g.tick').remove();
+  const M = { top: 18, right: 16, bottom: 28, left };
+  x.range([M.left, W - M.right]); y.range([H - M.bottom, M.top]);
+  const span = x.domain()[1] - x.domain()[0];
+  const xFmt = span <= 800 * 864e5 ? d3.utcFormat('%b %Y') : d3.utcFormat('%Y');
+  const nx = Math.max(2, Math.min(7, Math.floor((W - M.left - M.right) / 90)));
+  svg.append('g').attr('transform', `translate(0,${H - M.bottom})`).call(d3.axisBottom(x).ticks(nx).tickFormat(xFmt).tickSizeOuter(0));
+  svg.append('g').attr('transform', `translate(${M.left},0)`).call(d3.axisLeft(y).tickValues(yTicks).tickFormat(yFmt).tickSize(-(W - M.left - M.right))).call((a) => a.select('.domain').remove());
+  const covid = Date.UTC(2020, 2, 1);
+  if (covid > x.domain()[0] && covid < x.domain()[1]) {
+    svg.append('line').attr('x1', x(covid)).attr('x2', x(covid)).attr('y1', M.top).attr('y2', H - M.bottom).style('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '2 3');
+    svg.append('text').attr('class', 'rl-mark').attr('x', x(covid) + 4).attr('y', M.top - 6).text('Mar 2020 stimulus');
+  }
+  svg.append('line').attr('x1', M.left).attr('x2', W - M.right).attr('y1', y(10000)).attr('y2', y(10000)).style('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '4 4');
+  svg.append('path').datum(pts).attr('d', d3.area().x((q) => x(q.t)).y0((q) => y(q.r)).y1((q) => y(q.n))).style('fill', dash.colors[0]).style('opacity', 0.12);
+  svg.append('path').datum(pts).attr('d', d3.line().x((q) => x(q.t)).y((q) => y(q.h))).attr('fill', 'none').attr('stroke-width', 1.5).attr('stroke-dasharray', '5 4').style('stroke', 'var(--cds-text-secondary)');
+  svg.append('path').datum(pts).attr('d', d3.line().x((q) => x(q.t)).y((q) => y(q.n))).attr('fill', 'none').attr('stroke-width', 2).style('stroke', dash.colors[0]);
+  svg.append('path').datum(pts).attr('d', d3.line().x((q) => x(q.t)).y((q) => y(q.r))).attr('fill', 'none').attr('stroke-width', 3).style('stroke', dash.colors[1]);
+  const rule = svg.append('line').attr('y1', M.top).attr('y2', H - M.bottom).style('stroke', 'var(--cds-chart-axis)').style('opacity', 0);
+  const dots = svg.append('g').selectAll('circle').data([['n', dash.colors[0]], ['r', dash.colors[1]], ['h', 'var(--cds-text-secondary)']]).join('circle').attr('r', 4).style('fill', (d) => d[1]).style('opacity', 0);
+  const tip = document.createElement('div'); tip.className = 'ix-tip'; tip.hidden = true; el.appendChild(tip);
+  const bis = d3.bisector((q) => q.t).left;
+  const move = (event) => {
+    const [mx] = d3.pointer(event, svg.node());
+    const scale = svg.node().getBoundingClientRect().width / W || 1;
+    const t = x.invert(Math.max(M.left, Math.min(W - M.right, mx)));
+    let i = bis(pts, t); if (i >= pts.length) i = pts.length - 1; if (i > 0 && t - pts[i - 1].t < pts[i].t - t) i -= 1;
+    const q = pts[i];
+    rule.attr('x1', x(q.t)).attr('x2', x(q.t)).style('opacity', 1);
+    dots.attr('cx', x(q.t)).attr('cy', (d) => y(q[d[0]])).style('opacity', 1);
+    const head = document.createElement('div'); head.className = 'd'; head.textContent = d3.utcFormat('%b %-d, %Y')(q.t);
+    const line = (color, name, v, dashed) => {
+      const r = document.createElement('div'); r.className = 'r';
+      const a = document.createElement('span'); const sw = document.createElement('span'); sw.className = 'ix-sw' + (dashed ? ' dashed' : ''); sw.style.background = color; sw.style.color = color;
+      a.append(sw, document.createTextNode(name));
+      const b = document.createElement('span'); b.textContent = ixFmt.money(v) + '  ' + ixFmt.pct(Math.round((v / 10000 - 1) * 1000) / 10);
+      r.append(a, b); return r;
+    };
+    tip.replaceChildren(head, line(dash.colors[0], 'Nominal', q.n), line(dash.colors[1], 'After inflation', q.r), line('var(--cds-text-secondary)', 'Break-even', q.h, true));
+    tip.hidden = false;
+    const px = x(q.t) * scale, w = tip.offsetWidth, boxW = el.clientWidth;
+    tip.style.left = Math.max(0, Math.min(boxW - w, px + 12 + w > boxW ? px - w - 12 : px + 12)) + 'px';
+    tip.style.top = '8px';
+  };
+  const leave = () => { tip.hidden = true; rule.style('opacity', 0); dots.style('opacity', 0); };
+  svg.append('rect').attr('x', M.left).attr('y', M.top).attr('width', W - M.left - M.right).attr('height', H - M.top - M.bottom)
+    .attr('fill', 'transparent').style('touch-action', 'pan-y').on('pointermove', move).on('pointerdown', move).on('pointerleave', leave);
+});
+</script>
+
+<script>
+dash.calc('fool_sentiment', {
+  title: 'Motley Fool sentiment by holding',
+  description: 'Scores each article +1 bullish, 0 mixed, -1 bearish and averages them per holding, per month, and for the last 30 days versus the earlier part of the window.',
+  inputs: ['fool_articles'],
+  fn: (articles) => {
+    const ids = ['googl', 'amzn', 'bte', 'nvda', 'tsm', 'now', 'phys', 'wcp', 'xeqt', 'btc', 'eth'];
+    const score = { bullish: 1, mixed: 0, bearish: -1 };
+    const rows = (articles || []).filter((a) => a && a.id && a.date && a.stance in score);
+    if (!rows.length) return [];
+    const end = rows.map((a) => String(a.date)).sort().pop();
+    const [y, m, d] = end.split('-').map(Number);
+    const split = new Date(Date.UTC(y, m - 1, d - 30)).toISOString().slice(0, 10);
+    const monthKey = (k) => { const t = new Date(Date.UTC(y, m - 1 - k, 1)); return t.toISOString().slice(0, 7); };
+    const months = [monthKey(2), monthKey(1), monthKey(0)];
+    const avg = (v) => (v.length ? Math.round((v.reduce((s, x) => s + x, 0) / v.length) * 100) / 100 : null);
+    const lean = (v) => (v == null ? 'No coverage' : v >= 0.5 ? 'Bullish' : v >= 0.15 ? 'Leans bullish' : v > -0.15 ? 'Mixed' : v > -0.5 ? 'Leans bearish' : 'Bearish');
+    const start = new Date(Date.UTC(y, m - 1, d - 91)).toISOString().slice(0, 10);
+    return ids.map((id) => {
+      const xs = rows.filter((a) => a.id === id);
+      const all = xs.map((a) => score[a.stance]);
+      const recent = xs.filter((a) => a.date >= split).map((a) => score[a.stance]);
+      const earlier = xs.filter((a) => a.date < split).map((a) => score[a.stance]);
+      let shift;
+      if (xs.length < 2) shift = 'Too little coverage';
+      else if (recent.length < 2 || earlier.length < 2) shift = 'Not enough to compare';
+      else {
+        const diff = avg(recent) - avg(earlier);
+        shift = diff >= 0.35 ? 'More positive' : diff <= -0.35 ? 'More negative' : 'Little change';
+      }
+      const row = { id, n: xs.length, avg: avg(all), lean: lean(avg(all)), recent_n: recent.length, recent_avg: avg(recent), earlier_n: earlier.length, earlier_avg: avg(earlier), shift, window_start: start, window_end: end };
+      months.forEach((mk, i) => {
+        const v = xs.filter((a) => String(a.date).slice(0, 7) === mk).map((a) => score[a.stance]);
+        row['m' + (i + 1)] = mk;
+        row['m' + (i + 1) + '_n'] = v.length;
+        row['m' + (i + 1) + '_lean'] = v.length ? lean(avg(v)) : 'No articles';
+      });
+      return row;
+    });
+  },
+});
+
+const flPick = () => { const v = dash.params().fool; return typeof v === 'string' && v ? v : 'googl'; };
+const flRow = () => { const s = dash.data('fool_sentiment'); return s.status === 'ok' && s.data ? s.data.find((r) => r.id === flPick()) : null; };
+const flCls = (label) => (/bull|positive/i.test(label) ? 'fl-pos' : /bear|negative/i.test(label) ? 'fl-neg' : 'fl-mid');
+document.querySelectorAll('#fool-pick').forEach((sel) => sel.addEventListener('change', () => dash.setParams({ fool: sel.value })));
+dash.onData(() => {
+  document.querySelectorAll('#fool-pick').forEach((sel) => { if (document.activeElement !== sel) sel.value = flPick(); });
+});
+
+const flMark = (el, field) => { el.dataset.source = 'fool_sentiment'; el.dataset.field = field; el.dataset.where = 'id=' + flPick(); };
+dash.draw('flCount', (el) => { const r = flRow(); flMark(el, 'n'); el.textContent = r ? String(r.n) : '—'; });
+dash.draw('flLean', (el) => { const r = flRow(); flMark(el, 'lean'); el.textContent = r ? r.lean : '—'; el.className = r ? flCls(r.lean) : ''; });
+dash.draw('flShift', (el) => { const r = flRow(); flMark(el, 'shift'); el.textContent = r ? r.shift : '—'; el.className = r ? flCls(r.shift) : ''; });
+dash.draw('flWindow', (el) => {
+  const s = dash.data('fool_sentiment');
+  const r = s.status === 'ok' && s.data && s.data[0];
+  el.dataset.field = 'window_end'; el.dataset.row = '0';
+  el.textContent = r ? ixFmt.date(r.window_start) + ' to ' + ixFmt.date(r.window_end) : '—';
+});
+
+dash.draw('flMonths', (el) => {
+  const r = flRow();
+  if (!r) { el.replaceChildren(); return; }
+  const boxes = [1, 2, 3].map((i) => {
+    const b = document.createElement('div');
+    b.className = 'fl-month';
+    const head = document.createElement('span');
+    head.textContent = d3.utcFormat('%B')(d3.utcParse('%Y-%m')(r['m' + i]));
+    const n = document.createElement('b');
+    n.dataset.source = 'fool_sentiment'; n.dataset.field = 'm' + i + '_n'; n.dataset.where = 'id=' + r.id;
+    n.textContent = String(r['m' + i + '_n']);
+    const lbl = document.createElement('div');
+    lbl.dataset.source = 'fool_sentiment'; lbl.dataset.field = 'm' + i + '_lean'; lbl.dataset.where = 'id=' + r.id;
+    lbl.className = flCls(r['m' + i + '_lean']);
+    lbl.textContent = r['m' + i + '_lean'];
+    b.append(head, n, document.createTextNode(r['m' + i + '_n'] === 1 ? ' article' : ' articles'), lbl);
+    return b;
+  });
+  el.replaceChildren(...boxes);
+});
+
+const flText = (field) => (el) => {
+  const s = dash.data('fool_summaries');
+  el.classList.toggle('dash-skeleton', s.status === 'loading');
+  el.dataset.source = 'fool_summaries'; el.dataset.field = field; el.dataset.where = 'id=' + flPick();
+  const row = s.status === 'ok' && Array.isArray(s.data) ? s.data.find((x) => x.id === flPick()) : null;
+  el.textContent = row ? String(row[field]) : s.status === 'error' ? 'The saved summaries didn\'t load.' : '—';
+};
+dash.draw('flSummary', flText('summary'));
+dash.draw('flNote', flText('note'));
+
+const loadFoolLive = ({ answer }) => {
+  const res = answer && Array.isArray(answer.results) ? answer.results : Array.isArray(answer) ? answer : null;
+  if (!res) throw new Error((answer && answer.error && (answer.error.message || answer.error)) || 'Parallel Search returned no results.');
+  const now = new Date();
+  const cutoff = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() - 92)).toISOString().slice(0, 10);
+  const seen = new Set();
+  const rows = [];
+  res.forEach((r) => {
+    const m = String((r && r.url) || '').match(/^https:\/\/(www\.)?fool\.(com|ca)\/[^?#]*/);
+    if (!m || !/\/20\d{2}\/\d{2}\/\d{2}\//.test(m[0])) return;
+    const url = m[0].replace(/\/+$/, '') + '/';
+    const key = url.replace(/^https:\/\/(www\.)?/, '').toLowerCase();
+    if (seen.has(key)) return;
+    const date = /^\d{4}-\d{2}-\d{2}/.test(String(r.publish_date || '')) ? String(r.publish_date).slice(0, 10) : '';
+    if (date && date < cutoff) return;
+    seen.add(key);
+    rows.push({ date, title: String(r.title || '').replace(/\s*[|–-]\s*The Motley Fool( Canada)?\s*$/i, '').trim(), url });
+  });
+  rows.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+  return { data: rows, columns: ['date', 'title', 'url'] };
+};
+const flLiveDesc = 'Keeps dated fool.com and fool.ca article links from the last 3 months, removes duplicate links and tracking parameters, and sorts newest first.';
+['googl', 'amzn', 'bte', 'nvda', 'tsm', 'now', 'phys', 'wcp', 'xeqt', 'btc', 'eth'].forEach((id) => dash.loader('fool_live_' + id, { description: flLiveDesc, fn: loadFoolLive }));
+
+const flNorm = (u) => String(u || '').replace(/^https?:\/\/(www\.)?/i, '').replace(/[?#].*$/, '').replace(/\/+$/, '').toLowerCase();
+const flMerged = () => {
+  const id = flPick();
+  const rated = dash.data('fool_articles');
+  const live = dash.data('fool_live_' + id);
+  const ratedRows = rated.status === 'ok' && Array.isArray(rated.data) ? rated.data.filter((x) => x.id === id) : [];
+  const known = new Set(ratedRows.map((x) => flNorm(x.url)));
+  const fresh = (live.status === 'ok' && Array.isArray(live.data) ? live.data : []).filter((x) => !known.has(flNorm(x.url)));
+  const rows = ratedRows.map((x) => Object.assign({ isNew: false }, x)).concat(fresh.map((x) => ({ aid: 'live:' + flNorm(x.url), date: x.date, title: x.title, url: x.url, stance: null, point: '', isNew: true })));
+  rows.sort((p, q) => (p.date < q.date ? 1 : p.date > q.date ? -1 : 0));
+  return { rows, rated, live, fresh };
+};
+
+dash.draw('flLive', (el) => {
+  const { live, fresh } = flMerged();
+  el.dataset.source = 'fool_live_' + flPick();
+  el.classList.toggle('dash-skeleton', live.status === 'loading');
+  if (live.status === 'loading') el.textContent = 'Checking Motley Fool for newer articles…';
+  else if (live.status === 'ok') el.textContent = fresh.length ? 'Live search found ' + fresh.length + (fresh.length === 1 ? ' article' : ' articles') + ' beyond the saved, rated set. They\'re marked New and aren\'t counted in the lean or shift until Claude rates them.' : 'Live search found nothing beyond the saved, rated articles.';
+  else if (live.status === 'error') el.textContent = 'The live search didn\'t load, so only the saved, rated articles are shown.';
+  else if (live.status === 'connect' || live.status === 'declined') el.textContent = 'Showing the saved, rated articles only. The live article search is not part of the static site.';
+  else el.textContent = '';
+});
+
+dash.draw('flArticles', (tbody) => {
+  const { rows, rated, live } = flMerged();
+  if (!rows.length) {
+    const tr = document.createElement('tr');
+    const td = document.createElement('td');
+    td.colSpan = 3;
+    td.className = 'ix-na';
+    td.textContent = rated.status === 'loading' || live.status === 'loading' ? '—' : 'No Motley Fool articles in this window.';
+    tr.appendChild(td);
+    tbody.replaceChildren(tr);
+    return;
+  }
+  tbody.replaceChildren(...rows.map((x) => {
+    const tr = document.createElement('tr');
+    tr.dataset.key = x.aid;
+    const d = document.createElement('td');
+    d.textContent = x.date ? ixFmt.date(x.date) : 'Date unknown';
+    const t = document.createElement('td');
+    const url = String(x.url || '');
+    const link = document.createElement(url.startsWith('https://') ? 'a' : 'span');
+    if (url.startsWith('https://')) { link.href = url; link.target = '_blank'; link.rel = 'noopener noreferrer'; }
+    link.textContent = x.title;
+    t.appendChild(link);
+    if (x.point) { const pt = document.createElement('small'); pt.textContent = x.point; t.appendChild(pt); }
+    const s = document.createElement('td');
+    const tag = document.createElement('span');
+    tag.className = 'fl-tag ' + (x.isNew ? 'fl-mid' : flCls(x.stance));
+    tag.textContent = x.isNew ? 'New · not rated' : x.stance.charAt(0).toUpperCase() + x.stance.slice(1);
+    s.appendChild(tag);
+    tr.append(d, t, s);
+    return tr;
+  }));
+});
+</script>
+
+</div>
+<section class="dash-sources-wrap" aria-labelledby="src-h">
+  <h2 id="src-h">Where the numbers come from</h2>
+  <div id="dash-sources">—</div>
+</section>
+</body>
+</html>

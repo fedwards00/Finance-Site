@@ -1,0 +1,57 @@
+[
+{
+"id": "googl",
+"summary": "Coverage centred on the Oct. 28 Q3 report: revenue up 25% and Google Cloud more than doubling, but an earnings miss, negative free cash flow and record AI capex sent the stock to its worst day ever. November pieces add worries about heavy new borrowing, yet most writers call the roughly 30% drop from the May high a buying chance at about 21x forward earnings.",
+"note": "Little net change in the overall lean, but the tone changed: pre-earnings pieces predicted gains, while everything since Oct. 28 leads with the spending bill and cash-flow risk before arguing to buy the dip."
+},
+{
+"id": "amzn",
+"summary": "Writers frame Amazon mainly as an AWS story: Q3 cloud growth was its fastest in about five years, AWS supplies most of the operating profit, and a large contract backlog supports the AI build-out. The main caution is that free cash flow has turned negative under a $200B+ spending plan, but every piece still calls the dip a buy.",
+"note": "Steady and bullish across all three months."
+},
+{
+"id": "nvda",
+"summary": "September pieces were strongly bullish on doubling revenue and the cheapest forward valuation in a decade. Mid-November turned shaky when CEO Jensen Huang abruptly left on Nov. 12 and the stock fell sharply. Sentiment snapped back after his reinstatement on Nov. 23, with several writers calling it a buy below about $160 and citing analyst upgrades.",
+"note": "A brief negative swing around the CEO exit in mid-November, then back to bullish after his return, so little net change."
+},
+{
+"id": "tsm",
+"summary": "Coverage is sparse but uniformly positive. Writers see TSMC's roughly 70% foundry share as making it a neutral winner of the AI build-out, whichever chip designer comes out ahead, and consider the valuation reasonable for its growth.",
+"note": "Only one piece since late October, so there isn't enough recent coverage to call a shift; what exists stays bullish."
+},
+{
+"id": "now",
+"summary": "ServiceNow fell hard after Q3 on fears that AI will disrupt traditional software, even though revenue grew more than 20% and guidance went up. Earlier pieces were neutral news and comparisons; since the drop, writers have called the sell-off an overreaction and a long-term buying opportunity.",
+"note": "Shifted more positive: writers became openly bullish after the late-October crash, even as the stock kept falling."
+},
+{
+"id": "btc",
+"summary": "September and October pieces were upbeat, pointing to strong ETF inflows, a rally toward $85,000 and a cheap price versus past cycles. November turned bearish as Bitcoin fell below $60,000 amid record ETF outflows and rate-hike worries, with one writer expecting it to drop below $50,000.",
+"note": "Shifted more negative in November."
+},
+{
+"id": "eth",
+"summary": "Earlier coverage was measured but positive, treating Ethereum as the leading DeFi platform and worth a small, capped slice of a portfolio. By November, writers describe a free fall of about 64% from the 2025 high, with only tentative hopes of a turnaround.",
+"note": "Shifted more negative, though this is based on only four pieces."
+},
+{
+"id": "bte",
+"summary": "No Motley Fool articles about Baytex turned up from September to November. The most recent coverage found, from June 2026, was positive and focused on its Duvernay growth plan and returning cash after selling its U.S. Eagle Ford assets.",
+"note": "Too little recent coverage to judge sentiment or a shift."
+},
+{
+"id": "wcp",
+"summary": "Motley Fool Canada covers Whitecap mainly as a monthly dividend payer: record quarterly cash flow, a small dividend raise, about $1.3B of net debt paid down this year and higher production guidance. The one weak spot flagged was a Q3 earnings-per-share miss.",
+"note": "Steady and bullish; every piece in the window is positive."
+},
+{
+"id": "xeqt",
+"summary": "Coverage treats XEQT as an evergreen core holding: a low-fee, globally diversified all-equity ETF, illustrated with long-run growth examples. The pieces are educational rather than reactions to news.",
+"note": "Only one piece since late October, so no shift can be measured; the tone is consistently positive."
+},
+{
+"id": "phys",
+"summary": "Only one article falls in the window. On Nov. 20, Motley Fool Canada noted gold is down about 28% in 2026 and near 52-week lows, and listed PHYS as one to watch if gold breaks out rather than an outright buy.",
+"note": "Too little coverage to judge a shift."
+}
+]

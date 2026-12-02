@@ -1,0 +1,172 @@
+{
+  "title": "Watchlist performance",
+  "params": {
+    "ccy": "CAD",
+    "fool": "googl",
+    "hide": [],
+    "range": "1Y",
+    "rlFund": "xeqt",
+    "rlRange": "2020",
+    "scale": "linear",
+    "units": "usd"
+  },
+  "datasets": {
+    "cpi": {
+      "title": "Monthly CPI, Canada and US",
+      "description": "All-items consumer price index by month since January 2016: Canada from Statistics Canada (series V41690973, via the Bank of Canada), US CPI-U from the BLS via Alpha Vantage. Checked Dec 2, 2026: November 2026 is not yet published for either country, so both end at October 2026. US October 2025 was never published and is filled in from September and November (estimated=true).",
+      "updated": "2026-12-02T02:20:00Z",
+      "schedule": "Updated when you ask Claude to refresh CPI, usually alongside the 5Y/10Y prices.",
+      "file": "cpi.csv",
+      "format": "csv"
+    },
+    "daily": {
+      "title": "Daily prices, 11 holdings + CAD rate (EODHD)",
+      "description": "Daily dividend-adjusted closes for the 11 holdings and the CAD per USD rate, saved by scripts/refresh.py from EODHD (the free plan returns about one year).",
+      "live": {
+        "connector": "Stock",
+        "tool": "get_historical_stock_prices"
+      },
+      "file": "daily.csv",
+      "format": "csv",
+      "loader": false,
+      "numbers": [
+        "adj_close"
+      ],
+      "schedule": "Updated when scripts/refresh.py runs."
+    },
+    "fool_articles": {
+      "title": "Motley Fool articles, last 3 months",
+      "description": "Motley Fool (fool.com and fool.ca) articles on each holding from Aug 29 to Nov 28, 2026, found by search, with Claude's one-line takeaway and bullish/mixed/bearish rating for each.",
+      "updated": "2026-11-28T00:00:00Z",
+      "schedule": "Updated when you ask Claude to refresh the Motley Fool summaries.",
+      "file": "fool_articles.json",
+      "format": "json"
+    },
+    "fool_live_amzn": {
+      "title": "Live Motley Fool search: Amazon",
+      "description": "Parallel Search results for recent Motley Fool articles on Amazon, filtered to dated fool.com/fool.ca articles from the last 3 months.",
+      "live": {
+        "connector": "Parallel Search",
+        "tool": "web_search"
+      },
+      "off": true,
+      "offMessage": "Live search isn't part of the static site."
+    },
+    "fool_live_btc": {
+      "title": "Live Motley Fool search: Bitcoin",
+      "description": "Parallel Search results for recent Motley Fool articles on Bitcoin, filtered to dated fool.com/fool.ca articles from the last 3 months.",
+      "live": {
+        "connector": "Parallel Search",
+        "tool": "web_search"
+      },
+      "off": true,
+      "offMessage": "Live search isn't part of the static site."
+    },
+    "fool_live_bte": {
+      "title": "Live Motley Fool search: Baytex Energy",
+      "description": "Parallel Search results for recent Motley Fool articles on Baytex Energy, filtered to dated fool.com/fool.ca articles from the last 3 months.",
+      "live": {
+        "connector": "Parallel Search",
+        "tool": "web_search"
+      },
+      "off": true,
+      "offMessage": "Live search isn't part of the static site."
+    },
+    "fool_live_eth": {
+      "title": "Live Motley Fool search: Ethereum",
+      "description": "Parallel Search results for recent Motley Fool articles on Ethereum, filtered to dated fool.com/fool.ca articles from the last 3 months.",
+      "live": {
+        "connector": "Parallel Search",
+        "tool": "web_search"
+      },
+      "off": true,
+      "offMessage": "Live search isn't part of the static site."
+    },
+    "fool_live_googl": {
+      "title": "Live Motley Fool search: Alphabet (Google)",
+      "description": "Parallel Search results for recent Motley Fool articles on Alphabet (Google), filtered to dated fool.com/fool.ca articles from the last 3 months.",
+      "live": {
+        "connector": "Parallel Search",
+        "tool": "web_search"
+      },
+      "off": true,
+      "offMessage": "Live search isn't part of the static site."
+    },
+    "fool_live_now": {
+      "title": "Live Motley Fool search: ServiceNow",
+      "description": "Parallel Search results for recent Motley Fool articles on ServiceNow, filtered to dated fool.com/fool.ca articles from the last 3 months.",
+      "live": {
+        "connector": "Parallel Search",
+        "tool": "web_search"
+      },
+      "off": true,
+      "offMessage": "Live search isn't part of the static site."
+    },
+    "fool_live_nvda": {
+      "title": "Live Motley Fool search: Nvidia",
+      "description": "Parallel Search results for recent Motley Fool articles on Nvidia, filtered to dated fool.com/fool.ca articles from the last 3 months.",
+      "live": {
+        "connector": "Parallel Search",
+        "tool": "web_search"
+      },
+      "off": true,
+      "offMessage": "Live search isn't part of the static site."
+    },
+    "fool_live_phys": {
+      "title": "Live Motley Fool search: Sprott Physical Gold Trust",
+      "description": "Parallel Search results for recent Motley Fool articles on Sprott Physical Gold Trust, filtered to dated fool.com/fool.ca articles from the last 3 months.",
+      "live": {
+        "connector": "Parallel Search",
+        "tool": "web_search"
+      },
+      "off": true,
+      "offMessage": "Live search isn't part of the static site."
+    },
+    "fool_live_tsm": {
+      "title": "Live Motley Fool search: Taiwan Semiconductor (TSMC)",
+      "description": "Parallel Search results for recent Motley Fool articles on Taiwan Semiconductor (TSMC), filtered to dated fool.com/fool.ca articles from the last 3 months.",
+      "live": {
+        "connector": "Parallel Search",
+        "tool": "web_search"
+      },
+      "off": true,
+      "offMessage": "Live search isn't part of the static site."
+    },
+    "fool_live_wcp": {
+      "title": "Live Motley Fool search: Whitecap Resources",
+      "description": "Parallel Search results for recent Motley Fool articles on Whitecap Resources, filtered to dated fool.com/fool.ca articles from the last 3 months.",
+      "live": {
+        "connector": "Parallel Search",
+        "tool": "web_search"
+      },
+      "off": true,
+      "offMessage": "Live search isn't part of the static site."
+    },
+    "fool_live_xeqt": {
+      "title": "Live Motley Fool search: iShares XEQT ETF",
+      "description": "Parallel Search results for recent Motley Fool articles on iShares XEQT ETF, filtered to dated fool.com/fool.ca articles from the last 3 months.",
+      "live": {
+        "connector": "Parallel Search",
+        "tool": "web_search"
+      },
+      "off": true,
+      "offMessage": "Live search isn't part of the static site."
+    },
+    "fool_summaries": {
+      "title": "Motley Fool summaries by holding",
+      "description": "Claude's written summary of each holding's Motley Fool coverage from Aug 29 to Nov 28, 2026, with a note on whether the tone shifted.",
+      "updated": "2026-11-28T00:00:00Z",
+      "schedule": "Updated when you ask Claude to refresh the Motley Fool summaries.",
+      "file": "fool_summaries.json",
+      "format": "json"
+    },
+    "snap": {
+      "title": "Month-end prices snapshot (Alpha Vantage)",
+      "description": "Month-end adjusted closes for all 11 holdings and CAD per USD rates, Oct 2016 to Nov 2026, fetched by Claude from Alpha Vantage. Sprott Physical Gold starts in March 2018 and XEQT in September 2019, so neither has a 10Y figure.",
+      "updated": "2026-12-02T02:20:00Z",
+      "schedule": "Updated when you ask Claude to refresh the 5Y/10Y prices, after a month ends.",
+      "file": "snap.csv",
+      "format": "csv"
+    }
+  }
+}

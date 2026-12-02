@@ -1,0 +1,512 @@
+{
+"rows": [
+{
+"id": "verdict",
+"head": "Verdict: fairly priced, not a bargain",
+"type": "interpretation",
+"text": "The business is still strong but slowing: 98% of customers renew, and growth without acquisitions is about 17–18%, still well ahead of peers. Profits are under pressure from AI costs and high stock pay. At about US$91 the price already allows for this. I expect roughly 9% a year from here: fair, not a bargain, against 5% from a Treasury. Worth owning as a small position bought in stages, not one to load up on now.",
+"refs": "tsy",
+"hl": true,
+"date": "2026-12-01",
+"section": "story",
+"ord": 0
+},
+{
+"id": "next",
+"head": "What I expect next",
+"type": "interpretation",
+"text": "The Jan 27 outlook will probably show growth without acquisitions around 16–17%, a touch lower again. That alone shouldn't sink the stock further. The real turn would be stock pay starting to fall, which would show profits can grow faster than revenue. Expect big swings on earnings days either way: the last one was −27%.",
+"refs": "rtr",
+"hl": false,
+"date": "2026-12-01",
+"section": "story",
+"ord": 1
+},
+{
+"area": "Growth",
+"phrase": "Strong, easing",
+"dir": "Worsening",
+"evidence": "~17–18% without deals",
+"compare": "Salesforce 11%, Workday 13%",
+"type": "estimate",
+"date": "2026-12-01",
+"section": "score",
+"ord": 2
+},
+{
+"area": "Customer loyalty",
+"phrase": "Strong",
+"dir": "Steady",
+"evidence": "98% renew",
+"compare": "Same for 2 years",
+"type": "fact",
+"date": "2026-12-01",
+"section": "score",
+"ord": 3
+},
+{
+"area": "Profit margins",
+"phrase": "Lower",
+"dir": "Worsening",
+"evidence": "GAAP 9.7%",
+"compare": "13.9% a year ago",
+"type": "fact",
+"date": "2026-12-01",
+"section": "score",
+"ord": 4
+},
+{
+"area": "Stock pay",
+"phrase": "Too high",
+"dir": "Worsening",
+"evidence": "15% of revenue",
+"compare": "Target: under 10% by 2029",
+"type": "fact",
+"date": "2026-12-01",
+"section": "score",
+"ord": 5
+},
+{
+"area": "Balance sheet",
+"phrase": "Fine",
+"dir": "Worsening",
+"evidence": "Small net debt",
+"compare": "Net cash a year ago",
+"type": "fact",
+"date": "2026-12-01",
+"section": "score",
+"ord": 6
+},
+{
+"area": "Price vs own history",
+"phrase": "Cheap",
+"dir": "Cheaper",
+"evidence": "39× spare cash after stock pay",
+"compare": "5-year median 116×",
+"type": "fact",
+"date": "2026-12-01",
+"section": "score",
+"ord": 7
+},
+{
+"area": "Price vs peers",
+"phrase": "Higher, justified",
+"dir": "—",
+"evidence": "6.1× sales",
+"compare": "Peers ~4.2×, growing about half as fast",
+"type": "estimate",
+"date": "2026-12-01",
+"section": "score",
+"ord": 8
+},
+{
+"area": "Expected return",
+"phrase": "Moderate",
+"dir": "Improving",
+"evidence": "~9% a year (middle path)",
+"compare": "10-year Treasury 5%",
+"type": "estimate",
+"date": "2026-12-01",
+"section": "score",
+"ord": 9
+},
+{
+"id": "r1",
+"risk": "Growth without deals falls below 15–17%",
+"impact": "High",
+"likelihood": "High",
+"imp_lo": 10,
+"imp_hi": 25,
+"evidence": "Already easing; the market reacts hard to each step down",
+"signal": "Jan 27 outlook",
+"date": "2026-12-01",
+"section": "risk",
+"ord": 10
+},
+{
+"id": "r2",
+"risk": "Stock pay stays around 15% of revenue",
+"impact": "High",
+"likelihood": "Medium",
+"imp_lo": 10,
+"imp_hi": 25,
+"evidence": "Dilution eats most of the owner return",
+"signal": "Stock pay each quarter",
+"date": "2026-12-01",
+"section": "risk",
+"ord": 11
+},
+{
+"id": "r3",
+"risk": "More large acquisitions",
+"impact": "High",
+"likelihood": "Medium",
+"imp_lo": 10,
+"imp_hi": 25,
+"evidence": "Buying growth hides organic slowing and uses cash",
+"signal": "Any deal over US$1B",
+"date": "2026-12-01",
+"section": "risk",
+"ord": 12
+},
+{
+"id": "r4",
+"risk": "AI costs squeeze margins",
+"impact": "Moderate",
+"likelihood": "High",
+"imp_lo": 3,
+"imp_hi": 10,
+"evidence": "Subscription gross margin already down 3 points",
+"signal": "Gross margin vs 80%",
+"date": "2026-12-01",
+"section": "risk",
+"ord": 13
+},
+{
+"id": "r5",
+"risk": "AI agents reduce paid seats",
+"impact": "Moderate",
+"likelihood": "Medium",
+"imp_lo": 3,
+"imp_hi": 10,
+"evidence": "Unproven either way; about half of new sales are no longer per-seat",
+"signal": "Renewal rate",
+"date": "2026-12-01",
+"section": "risk",
+"ord": 14
+},
+{
+"id": "r6",
+"risk": "Competition (Microsoft, Atlassian, Salesforce, AI start-ups)",
+"impact": "Moderate",
+"likelihood": "Medium",
+"imp_lo": 3,
+"imp_hi": 10,
+"evidence": "Atlassian is winning some IT service deals",
+"signal": "Big-customer growth",
+"date": "2026-12-01",
+"section": "risk",
+"ord": 15
+},
+{
+"signal": "Contracted growth without acquisitions (est.)",
+"current": "~18% (Q3)",
+"last": "~19% (Q2)",
+"dir": "Worsening",
+"supports": "17%+ in Jan 27 outlook",
+"caution": "Under 15%",
+"date": "2026-12-01",
+"section": "signal",
+"ord": 16
+},
+{
+"signal": "Stock pay, % of revenue",
+"current": "15.4%",
+"last": "16.4%",
+"dir": "Improving",
+"supports": "13% or less in FY27",
+"caution": "Back above 16%",
+"date": "2026-12-01",
+"section": "signal",
+"ord": 17
+},
+{
+"signal": "Adjusted operating margin",
+"current": "32.6%",
+"last": "29.4%",
+"dir": "Improving",
+"supports": "32%+ held",
+"caution": "Under 30%",
+"date": "2026-12-01",
+"section": "signal",
+"ord": 18
+},
+{
+"signal": "Subscription gross margin (GAAP)",
+"current": "73.6%",
+"last": "73.4%",
+"dir": "Steady",
+"supports": "Recovering toward 76%",
+"caution": "Under 72%",
+"date": "2026-12-01",
+"section": "signal",
+"ord": 19
+},
+{
+"signal": "Share count (diluted)",
+"current": "1,043M",
+"last": "1,037M",
+"dir": "Rising",
+"supports": "Falling",
+"caution": "Rising >1% a year",
+"date": "2026-12-01",
+"section": "signal",
+"ord": 20
+},
+{
+"signal": "Renewal rate",
+"current": "98%",
+"last": "98%",
+"dir": "Steady",
+"supports": "97%+",
+"caution": "Under 96%",
+"date": "2026-12-01",
+"section": "signal",
+"ord": 21
+},
+{
+"signal": "Large acquisitions",
+"current": "None since Armis (Apr 2026)",
+"last": "—",
+"dir": "Steady",
+"supports": "None in FY27",
+"caution": "Another deal over US$1B",
+"date": "2026-12-01",
+"section": "signal",
+"ord": 22
+},
+{
+"id": "n_score",
+"key": "score",
+"text": "Most areas are worse than a year ago, but from a strong starting point. Only price and expected return improved, because the market has already marked the stock down.",
+"type": "interpretation",
+"date": "2026-12-01",
+"section": "note",
+"ord": 23
+},
+{
+"id": "n_growth",
+"key": "growth",
+"text": "Reported growth looks steady at about 21% only because of acquisitions. The dashed line is the real trend, down from 22% to about 17%. Holding 17% or more would make today's price look cheap; falling under 15% would mean the growth story is fading.",
+"type": "interpretation",
+"date": "2026-12-01",
+"section": "note",
+"ord": 24
+},
+{
+"id": "n_margin",
+"key": "margin",
+"text": "The adjusted margin is holding near 32%, so the core business still earns well. The gap to the GAAP margin is acquisition costs and stock pay. Stock pay stuck around 15% is the main drag on what owners actually keep.",
+"type": "interpretation",
+"date": "2026-12-01",
+"section": "note",
+"ord": 25
+},
+{
+"id": "n_cash",
+"key": "cash",
+"text": "Spare cash after stock pay (about US$2.4B) is well above reported profit (about US$1.4B) and up about 19% in a year. Profits are real and cash-backed. Watch whether this keeps growing as AI costs rise.",
+"type": "interpretation",
+"date": "2026-12-01",
+"section": "note",
+"ord": 26
+},
+{
+"id": "n_val",
+"key": "val",
+"text": "The stock has gone from a big premium to near its cheapest in 5 years. That alone doesn't make it a bargain: the old premium assumed faster growth than the company has now.",
+"type": "interpretation",
+"date": "2026-12-01",
+"section": "note",
+"ord": 27
+},
+{
+"id": "n_ret",
+"key": "ret",
+"text": "Every path beats a 5% Treasury, but the middle case leaves only a modest margin for the risk. Most of the upside depends on stock pay falling and margins rising.",
+"type": "interpretation",
+"date": "2026-12-01",
+"section": "note",
+"ord": 28
+},
+{
+"id": "n_peers",
+"key": "peers",
+"text": "ServiceNow costs more than its peers but grows much faster (about 20% vs 11–13%), so per point of growth it is actually cheaper. Its margin fell the most, which is the market's main complaint.",
+"type": "interpretation",
+"date": "2026-12-01",
+"section": "note",
+"ord": 29
+},
+{
+"id": "n_risks",
+"key": "risks",
+"text": "The top two risks, slowing growth and high stock pay, are already showing in the numbers. AI is more a cost and competition risk than an immediate threat to the business.",
+"type": "interpretation",
+"date": "2026-12-01",
+"section": "note",
+"ord": 30
+},
+{
+"id": "n_signals",
+"key": "signals",
+"text": "A mixed quarter: growth slowed, while margins and stock pay improved slightly. The Jan 27, 2027 outlook is the next real test.",
+"type": "interpretation",
+"date": "2026-12-01",
+"section": "note",
+"ord": 31
+},
+{
+"text": "Organic growth rates are Claude's estimates: ServiceNow does not report growth without acquisitions.",
+"date": "2026-12-01",
+"section": "limit",
+"ord": 32
+},
+{
+"text": "The federal share of revenue (10–15%) is an estimate; ServiceNow does not report it.",
+"date": "2026-12-01",
+"section": "limit",
+"ord": 33
+},
+{
+"text": "Peer multiples are from stockanalysis.com (Nov 23–24, 2026), which may count debt differently. A full 5-year peer history was not built (Alpha Vantage peer data not fetched; its company-overview endpoint is premium).",
+"date": "2026-12-01",
+"section": "limit",
+"ord": 34
+},
+{
+"text": "The Nov 27 price (US$90.57) uses the Sep 30 share count; market value is an estimate.",
+"date": "2026-12-01",
+"section": "limit",
+"ord": 35
+},
+{
+"text": "Month-end valuation history uses Alpha Vantage share counts before 2024, flagged where used.",
+"date": "2026-12-01",
+"section": "limit",
+"ord": 36
+},
+{
+"text": "Expected returns depend on assumed paths. They are not forecasts.",
+"date": "2026-12-01",
+"section": "limit",
+"ord": 37
+},
+{
+"id": "10q",
+"label": "ServiceNow Q3 2026 10-Q",
+"url": "https://www.sec.gov/Archives/edgar/data/1373715/000137371526000096/now-20260930.htm",
+"date": "2026-10-29",
+"section": "source",
+"ord": 38
+},
+{
+"id": "pr",
+"label": "ServiceNow Q3 2026 results release",
+"url": "https://www.sec.gov/Archives/edgar/data/1373715/000137371526000092/erq3fy26.htm",
+"date": "2026-10-28",
+"section": "source",
+"ord": 39
+},
+{
+"id": "deck",
+"label": "ServiceNow Q3 2026 investor presentation",
+"url": "https://s205.q4cdn.com/916135447/files/content_files/ServiceNow-3Q26-Investor-Presentation.pdf",
+"date": "2026-10-28",
+"section": "source",
+"ord": 40
+},
+{
+"id": "10k",
+"label": "ServiceNow 2025 10-K",
+"url": "https://www.sec.gov/Archives/edgar/data/1373715/000137371526000007/now-20251231.htm",
+"date": "2026-01-29",
+"section": "source",
+"ord": 41
+},
+{
+"id": "tsy",
+"label": "10-year Treasury at 5.05% (Morningstar)",
+"url": "https://www.morningstar.com/news/dow-jones/202611198503/10-year-treasury-yield-falls-to-5051-data-talk",
+"date": "2026-11-19",
+"section": "source",
+"ord": 42
+},
+{
+"id": "crm",
+"label": "Salesforce ratios (stockanalysis.com)",
+"url": "https://stockanalysis.com/stocks/crm/financials/ratios/",
+"date": "2026-11-23",
+"section": "source",
+"ord": 43
+},
+{
+"id": "wday",
+"label": "Workday ratios (stockanalysis.com)",
+"url": "https://stockanalysis.com/stocks/wday/financials/ratios",
+"date": "2026-11-24",
+"section": "source",
+"ord": 44
+},
+{
+"id": "crmq",
+"label": "Salesforce Q2 FY27 results",
+"url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000187/crm-q2fy27xexhibit991.htm",
+"date": "2026-08-26",
+"section": "source",
+"ord": 45
+},
+{
+"id": "wdayq",
+"label": "Workday Q3 FY27 results",
+"url": "https://www.sec.gov/Archives/edgar/data/1327811/000132781126000057/wday-10312026x991.htm",
+"date": "2026-11-24",
+"section": "source",
+"ord": 46
+},
+{
+"id": "cj",
+"label": "Software median EV/sales (Clouded Judgement)",
+"url": "https://valueaddvc.com/saas-valuations",
+"date": "2026-11-13",
+"section": "source",
+"ord": 47
+},
+{
+"id": "rtr",
+"label": "Oct 29, 2026 earnings-day fall (Reuters)",
+"url": "https://www.reuters.com/technology/software-stocks-slide-fortinet-servicenow-fail-meet-lofty-investor-expectations-2026-10-29",
+"date": "2026-10-29",
+"section": "source",
+"ord": 48
+},
+{
+"id": "atl",
+"label": "Atlassian Q1 FY27 results",
+"url": "https://www.sec.gov/Archives/edgar/data/1650372/000165037226000049/ex991q1fy27.htm",
+"date": "2026-11-05",
+"section": "source",
+"ord": 49
+},
+{
+"id": "msft",
+"label": "Microsoft Q1 FY27 metrics",
+"url": "https://www.microsoft.com/en-us/investor/earnings/fy-2027-q1/metrics",
+"date": "2026-10-28",
+"section": "source",
+"ord": 50
+},
+{
+"id": "igv",
+"label": "iShares IGV software ETF",
+"url": "https://www.ishares.com/us/products/239771/ishares-expanded-tech-software-sector-etf",
+"date": "2026-11-20",
+"section": "source",
+"ord": 51
+},
+{
+"id": "n_insiders",
+"key": "insiders",
+"text": "The CEO, Bill McDermott, bought about US$3M of shares in February at about US$105, the only open-market buy in the year. Other officers' and directors' sales were small, about US$7M in total. A CEO buying with his own money is a good sign, though the price has since fallen below what he paid.",
+"type": "interpretation",
+"date": "2026-12-01",
+"section": "note",
+"ord": 52
+}
+],
+"meta": {
+"author": "Claude",
+"prepared": "2026-12-01",
+"note": "Claude's assessment. Facts dated and sourced; estimates and interpretation labelled."
+}
+}

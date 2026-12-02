@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="dash-manifest" content="data/datasets.json">
+<title>Fundamentals and risk</title>
+<link rel="stylesheet" href="../assets/dash.css">
+<script src="../assets/d3.min.js"></script>
+<script src="../assets/dash-runtime.js"></script>
+</head>
+<body>
+<nav class="site-nav" aria-label="Dashboards"><a href="../">Finance dashboards</a><a href="../watchlist/">Watchlist performance</a><a href="../fundamentals/" aria-current="page">Fundamentals and risk</a></nav>
+<div id="dash-root">
+<style>
+.fr-wrap{display:flex;flex-direction:column;gap:var(--cds-gap-lg);font-family:var(--font-anthropic-sans);color:var(--color-fg)}
+.fr-title{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);line-height:1.2;margin:0}
+.fr-lede{margin:var(--cds-gap-sm) 0 0;font-size:var(--cds-font-size-body);line-height:1.55;max-width:72ch}
+.fr-meta{margin:var(--cds-gap-xs) 0 0;color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);line-height:1.5}
+.fr-bar{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--cds-gap-sm)}
+.fr-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg)}
+.fr-h{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0}
+.fr-h3{font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium);margin:var(--cds-gap-lg) 0 0}
+.fr-sub{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);margin:2px 0 0;line-height:1.5}
+.fr-verdict{margin:var(--cds-gap-md) 0 0;padding:var(--cds-pad-md);border-left:3px solid var(--color-accent, var(--color-fg-muted));background:var(--color-bg);border-radius:var(--cds-radius);line-height:1.6}
+.fr-verdict p{margin:0 0 var(--cds-gap-sm)}
+.fr-verdict p:last-child{margin-bottom:0}
+.fr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--cds-gap-md);margin-top:var(--cds-gap-md)}
+.fr-block{background:var(--color-bg);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-md)}
+.fr-block h3{margin:0 0 var(--cds-gap-xs);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);font-weight:var(--cds-font-weight-medium);text-transform:uppercase;letter-spacing:.04em}
+.fr-block p{margin:0 0 6px;line-height:1.55;font-size:var(--cds-font-size-body)}
+.fr-block p:last-child{margin-bottom:0}
+.fr-pos{color:var(--color-ok)}.fr-neg{color:var(--color-bad)}.fr-mute{color:var(--color-fg-muted)}
+.fr-scroll{overflow-x:auto;margin-top:var(--cds-gap-md)}
+.fr-table{width:100%;border-collapse:collapse;font-size:var(--cds-font-size-body)}
+.fr-table th,.fr-table td{padding:8px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--color-border-line)}
+.fr-table th:first-child,.fr-table td:first-child{padding-left:0}
+.fr-table thead th{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);font-weight:var(--cds-font-weight-medium);white-space:nowrap}
+.fr-table tbody tr:last-child td{border-bottom:0}
+.fr-table td small{display:block;color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);margin-top:2px;line-height:1.4}
+.fr-table .fr-n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.fr-math{margin:var(--cds-gap-sm) 0 0;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);font-variant-numeric:tabular-nums;line-height:1.5}
+.fr-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:var(--cds-gap-lg)}
+.fr-chart{position:relative;min-height:220px;margin-top:var(--cds-gap-sm)}
+.fr-chart.fr-tall{min-height:280px}
+.fr-chart svg{display:block;width:100%}
+.fr-chart .tick text{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption);font-family:var(--font-anthropic-sans)}
+.fr-chart .domain{stroke:var(--cds-chart-axis)}
+.fr-chart .tick line{stroke:var(--cds-chart-grid)}
+.fr-chart text.fr-lbl{fill:var(--cds-text-secondary);font-size:11px;font-family:var(--font-anthropic-sans)}
+.fr-empty{display:flex;align-items:center;justify-content:center;min-height:inherit;color:var(--color-fg-muted);font-size:var(--cds-font-size-body);text-align:center;padding:0 var(--cds-pad-lg)}
+.fr-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:8px 10px;font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums;white-space:nowrap;z-index:2}
+.fr-tip .d{color:var(--cds-text-secondary);margin-bottom:4px}
+.fr-legend{display:flex;flex-wrap:wrap;gap:var(--cds-gap-md);margin-top:var(--cds-gap-xs);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.fr-legend span{display:inline-flex;align-items:center;gap:6px}
+.fr-sw{display:inline-block;width:10px;height:10px;border-radius:2px;flex:none}
+.fr-weights{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:var(--cds-gap-sm);margin-top:var(--cds-gap-md)}
+.fr-weights label{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:var(--cds-font-size-caption);background:var(--color-bg);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:6px 8px}
+.fr-weights input{width:64px;font:inherit;text-align:right;background:transparent;color:var(--color-fg);border:1px solid var(--color-border-line);border-radius:4px;padding:3px 6px}
+.fr-note{margin:var(--cds-gap-md) 0 0;color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);line-height:1.55}
+.fr-details{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);line-height:1.55}
+.fr-details summary{cursor:pointer;color:var(--color-fg)}
+.fr-details ul{margin:var(--cds-gap-sm) 0 0;padding-left:18px}
+.fr-details li{margin-bottom:4px}
+.nw-story{padding:var(--cds-pad-md) 0;border-bottom:1px solid var(--color-border-line)}
+.nw-story:last-child{border-bottom:0}
+.nw-story h3{margin:0 0 6px;font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium);display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.nw-story p{margin:0;line-height:1.6;max-width:80ch}
+.nw-read{border-left:3px solid var(--color-accent, var(--color-fg-muted));padding-left:var(--cds-pad-md);background:var(--color-bg);border-radius:var(--cds-radius)}
+.nw-tag{font-size:var(--cds-font-size-caption);font-weight:400;color:var(--color-fg-muted);border:1px solid var(--color-border-line);border-radius:999px;padding:1px 8px}
+.nw-hl td{background:var(--color-bg)}
+.nw-b{font-weight:var(--cds-font-weight-medium)}
+.nw-ctl{display:flex;flex-wrap:wrap;gap:var(--cds-gap-md);margin-top:var(--cds-gap-md);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.nw-ctl label{display:flex;flex-direction:column;gap:4px}
+.nw-list{margin:var(--cds-gap-sm) 0 0;padding-left:18px;font-size:var(--cds-font-size-caption);line-height:1.6;color:var(--color-fg-muted)}
+.nw-list a{color:var(--color-fg)}
+.nw-note{margin:var(--cds-gap-sm) 0 0;padding:8px 12px;background:var(--color-bg);border-radius:var(--cds-radius);font-size:var(--cds-font-size-caption);line-height:1.55;max-width:80ch}
+.fr-wrap [hidden]{display:none!important}
+.nw-ins{margin:var(--cds-gap-md) 0 0;font-size:var(--cds-font-size-body);line-height:1.55}
+.nw-pick{display:flex;align-items:center;gap:8px;margin-top:var(--cds-gap-md);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+</style>
+
+<div class="fr-wrap">
+  <header id="overview">
+    <h1 class="fr-title">Fundamentals and risk</h1>
+    <p class="fr-lede">Is each company still a good business, and is its price fair? The first part is a whole-company assessment for one stock at a time: the story, the trends, value against its own history, expected returns, peers, risks and insider trades. The second part shows how much each holding swings and how much of your portfolio's ups and downs it would cause.</p>
+    <p class="fr-meta">Prices are month-end closes to <span data-draw="asOfPrice" data-source="risk" data-field="as_of" data-where="id=xeqt">—</span>. Company results are from filings and results releases to the latest reported quarter; assessments use the Nov 30, 2026 close (ServiceNow: Nov 27). All are saved snapshots: prices update when the refresh script runs, and company assessments when Claude refreshes them.</p>
+    <div class="nw-pick"><span>Company</span>
+      <select class="dash-select" id="co-pick" aria-label="Company">
+        <option value="googl">Alphabet</option>
+        <option value="amzn">Amazon</option>
+        <option value="nvda">NVIDIA</option>
+        <option value="tsm">TSMC</option>
+        <option value="now">ServiceNow</option>
+        <option value="bte">Baytex Energy</option>
+        <option value="wcp">Whitecap Resources</option>
+      </select>
+    </div>
+  </header>
+
+  <section class="fr-card nw-gen" id="check">
+    <div class="fr-bar">
+      <div>
+        <h2 class="fr-h">Overreaction check</h2>
+        <p class="fr-sub">Compares what happened to the share price with what happened to the business. Prices in US$; company figures in the currency the company reports in.</p>
+      </div>
+    </div>
+    <div class="fr-verdict" id="verdict" data-draw="verdict" data-source="co_check"></div>
+    <div class="fr-grid">
+      <div class="fr-block" id="b-price"><h3>Price</h3><div data-draw="bPrice" data-source="co_check"></div></div>
+      <div class="fr-block" id="b-business"><h3>Business</h3><div data-draw="bBusiness" data-source="co_check"></div></div>
+      <div class="fr-block" id="b-valuation"><h3>Valuation</h3><div data-draw="bValuation" data-source="co_check"></div></div>
+      <div class="fr-block" id="b-sentiment"><h3>Motley Fool sentiment</h3><div data-draw="bSentiment" data-source="co_check"></div></div>
+    </div>
+
+    <h3 class="fr-h3" id="breakdown">Where the price change came from</h3>
+    <p class="fr-sub">A share price is revenue per share × the price-to-sales multiple, so every price change splits exactly into those two parts. Operating margin is shown beside them for context.</p>
+    <div class="fr-scroll">
+      <table class="fr-table">
+        <thead><tr><th>Period</th><th>Share price</th><th>Revenue per share</th><th>Price-to-sales</th><th>Operating margin, then → now</th></tr></thead>
+        <tbody data-draw="breakdownBody"></tbody>
+      </table>
+    </div>
+    <p class="fr-math" data-draw="breakdownMath" data-source="co_check"></p>
+  </section>
+
+
+  <section class="fr-card nw-only" id="story">
+    <h2 class="fr-h"><span data-draw="nwName1">—</span>: the whole story</h2>
+    <p class="fr-sub" data-draw="nwMeta" data-source="co_assess now_assessment">—</p>
+    <div data-draw="nwStory" data-source="co_assess now_assessment"></div>
+    <h3 class="fr-h3" id="scorecard">Scorecard</h3>
+    <div class="fr-scroll">
+      <table class="fr-table" data-source="co_assess now_assessment">
+        <thead><tr><th>Area</th><th>Read</th><th>vs a year ago</th><th>Now</th><th>Compared with</th></tr></thead>
+        <tbody data-draw="nwScoreBody"></tbody>
+      </table>
+    </div>
+    <p class="nw-note" data-draw="nwNote_score">—</p>
+  </section>
+
+  <section class="fr-card" id="trends">
+    <h2 class="fr-h">Business trend: <span data-draw="trendName">—</span></h2>
+    <p class="fr-sub nw-gen">Each point covers the last four quarters (or one quarter against the same quarter a year earlier), so seasonal swings cancel out.</p>
+    <p class="fr-sub nw-only" data-draw="nwTrendSub">—</p>
+    <div class="fr-two nw-only">
+      <div>
+        <h3 class="fr-h3" data-draw="nwG1Title">—</h3>
+        <div class="fr-legend" data-draw="nwG1Legend"></div>
+        <div class="fr-chart" data-draw="nwG1" data-source="co_ops now_ops"></div>
+        <p class="nw-note" data-draw="nwNote_growth">—</p>
+      </div>
+      <div>
+        <h3 class="fr-h3" data-draw="nwG2Title">—</h3>
+        <div class="fr-legend" data-draw="nwG2Legend"></div>
+        <div class="fr-chart" data-draw="nwG2" data-source="co_ops now_ops"></div>
+        <p class="nw-note" data-draw="nwNote_margin">—</p>
+      </div>
+    </div>
+    <div class="fr-two nw-gen">
+      <div id="growth-chart-wrap">
+        <h3 class="fr-h3">Revenue growth vs the same quarter a year earlier</h3>
+        <div class="fr-chart" data-draw="growthChart" data-source="co_quarters"></div>
+      </div>
+      <div id="margin-chart-wrap">
+        <h3 class="fr-h3">Operating margin, last 4 quarters</h3>
+        <div class="fr-chart" data-draw="marginChart" data-source="co_quarters"></div>
+      </div>
+    </div>
+    <div id="cash-wrap">
+      <h3 class="fr-h3" id="cash">Reported profit vs spare cash, last 4 quarters</h3>
+      <p class="fr-sub" data-draw="cashSub">—</p>
+      <div class="fr-legend" data-draw="cashLegend"></div>
+      <div class="fr-chart" data-draw="cashChart" data-source="co_quarters"></div>
+    </div>
+    <p class="nw-note nw-only" data-draw="nwNote_cash">—</p>
+  </section>
+
+  <section class="fr-card nw-gen" id="valuation">
+    <h2 class="fr-h">Valuation against its own history: <span data-draw="valName">—</span></h2>
+    <p class="fr-sub">Price-to-sales at each month-end: what investors paid for each dollar of the last 12 months' revenue. The shaded band is the middle half of the last 5 years; the dashed line is the 5-year median. 2021, when most growth stocks were priced at their peak, is marked.</p>
+    <div class="fr-chart fr-tall" data-draw="psChart" data-source="co_valuation co_check"></div>
+  </section>
+
+  <section class="fr-card nw-only" id="expect">
+    <h2 class="fr-h"><span data-draw="nwName2">—</span>: overvalued or undervalued?</h2>
+    <div class="fr-two">
+      <div>
+        <h3 class="fr-h3">Price vs its own 5-year history</h3>
+        <p class="fr-sub" data-draw="nwValSub">—</p>
+        <p class="fr-sub nw-b" data-draw="nwValNote" data-source="co_hist_stats">—</p>
+        <div class="fr-chart" data-draw="nwVal" data-source="co_hist now_hist co_hist_stats"></div>
+        <p class="nw-note" data-draw="nwNote_val">—</p>
+      </div>
+      <div>
+        <h3 class="fr-h3">Expected yearly return from today's price</h3>
+        <p class="fr-sub" data-draw="nwRetSub">—</p>
+        <div class="fr-chart" data-draw="nwFadeChart" data-source="co_fade co_model now_model"></div>
+        <p class="nw-note" data-draw="nwNote_ret">—</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="fr-card nw-only" id="peers">
+    <h2 class="fr-h" data-draw="nwPeersTitle">—</h2>
+    <p class="fr-sub" data-draw="nwPeersSub">—</p>
+    <div class="fr-scroll">
+      <table class="fr-table"><thead data-draw="nwPeersHead"></thead><tbody data-draw="nwPeersBody" data-source="co_peers now_peers"></tbody></table>
+    </div>
+    <p class="nw-note" data-draw="nwNote_peers">—</p>
+  </section>
+
+  <section class="fr-card nw-only" id="risks">
+    <h2 class="fr-h"><span data-draw="nwName3">—</span>: key risks and what to watch</h2>
+    <div class="fr-scroll">
+      <table class="fr-table"><thead><tr><th>Risk</th><th>Impact</th><th>Likelihood</th><th>Watch</th></tr></thead><tbody data-draw="nwRiskBody" data-source="co_assess now_assessment"></tbody></table>
+    </div>
+    <p class="nw-note" data-draw="nwNote_risks">—</p>
+    <h3 class="fr-h3" id="signals">Key indicators, this quarter vs last</h3>
+    <div class="fr-scroll">
+      <table class="fr-table"><thead><tr><th>Indicator</th><th>Now</th><th>Last quarter</th><th>Direction</th></tr></thead><tbody data-draw="nwSignalsBody" data-source="co_assess now_assessment"></tbody></table>
+    </div>
+    <p class="nw-note" data-draw="nwNote_signals">—</p>
+  </section>
+
+  <section class="fr-card nw-only" id="insiders">
+    <h2 class="fr-h">Insider trades, last 12 months: <span data-draw="nwName4">—</span></h2>
+    <p class="fr-sub" data-draw="nwInsSub">—</p>
+    <p class="nw-ins" data-draw="nwInsSummary" data-source="insider_summary">—</p>
+    <div class="fr-scroll">
+      <table class="fr-table" data-source="insiders"><thead><tr><th>Date</th><th>Insider</th><th>Trade</th><th>Shares</th><th>Price</th><th>Value</th></tr></thead><tbody data-draw="nwInsBody"></tbody></table>
+    </div>
+    <p class="fr-sub">Largest 10 trades by value, newest first. Each date links to the filing. Insiders sell for many reasons (taxes, diversification, pre-set plans); buys with their own money are the stronger signal.</p>
+    <p class="nw-note" data-draw="nwNote_insiders">—</p>
+  </section>
+
+  <details class="fr-details nw-only" id="nw-sources">
+    <summary><span data-draw="nwName5">—</span>: limits of this assessment, and sources</summary>
+    <ul class="nw-list" data-draw="nwLimits" data-source="co_assess now_assessment"></ul>
+    <ul class="nw-list" data-draw="nwSources" data-source="co_assess now_assessment"></ul>
+  </details>
+
+  <section class="fr-card" id="risk">
+    <h2 class="fr-h">How each holding behaves</h2>
+    <p class="fr-sub">All holdings, month-end prices in CAD with dividends reinvested. Falls are measured from the highest month-end close so far. Swings and links to XEQT use the last 5 years of monthly returns.</p>
+    <div class="fr-scroll">
+      <table class="fr-table" data-source="risk" data-row-key="id">
+        <thead><tr><th data-field="fund">Holding</th><th data-field="current_drop">Now vs its high</th><th data-field="prior_as_deep">Has it been this far down before?</th><th data-field="deepest_drop">Deepest fall in the data</th><th data-field="vol_vs_xeqt">Swings vs XEQT</th><th data-field="beta">Moves with XEQT</th></tr></thead>
+        <tbody data-draw="riskBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="fr-card" id="portfolio">
+    <h2 class="fr-h">Where your portfolio's ups and downs come from</h2>
+    <p class="fr-sub">Enter target weights in %. Anything left over counts as cash. The split uses how the holdings actually moved together over the last 5 years, so holdings that move together add up to more than their weights suggest.</p>
+    <div class="fr-weights" id="weights" data-draw="weights"></div>
+    <div class="fr-verdict" data-draw="shareSummary" data-source="risk_share risk_groups"></div>
+    <div class="fr-legend" data-draw="shareLegend"></div>
+    <div class="fr-chart" data-draw="shareChart" data-source="risk_share"></div>
+  </section>
+
+  <details class="fr-details" id="notes">
+    <summary>How these numbers are worked out, and their limits</summary>
+    <ul>
+      <li>Revenue per share uses the last four reported quarters and the share count at the end of the latest one. A month-end only uses quarters that ended at least 28 days earlier, roughly when results come out.</li>
+      <li>Price-to-sales is compared with the company's own past, not with other companies: a retailer, a chip maker and a software company earn very different margins, so their multiples aren't comparable.</li>
+      <li>Revenue growth is called speeding up or slowing when the average of the latest two quarters differs from the four before by more than 3 percentage points. Operating margin is called improving or falling when it has moved more than 1.5 points in a year.</li>
+      <li>Spare cash is operating cash flow minus capital spending, then minus stock-based pay, because paying staff in shares costs owners through dilution even though no cash leaves.</li>
+      <li>Swings (volatility) are the yearly standard deviation of monthly returns: in about two years out of three, the price ends the year within that distance of where it started. Moving with XEQT (beta) is how much the holding has typically moved when XEQT moved 1%. Correlation, from 0 to 1, says how reliably it follows.</li>
+      <li>Coverage: every individual stock has a whole-company assessment. Baytex and Whitecap figures come from their own results releases (they are not in the Alpha Vantage quarterly file), and their valuation history is skipped because recent deals changed both companies. TSMC is converted to US$ with FRED monthly NT$ exchange rates. XEQT, gold and crypto have no income statement, so they appear only in the risk sections.</li>
+      <li>Expected returns: each company's earning power grows along four assumed paths for 10 years, then 3% a year forever (0% for the oil producers, whose reserves run down). The return is the yearly rate that makes the value of that cash, less net debt, equal today's price. The paths are judgement calls, not forecasts.</li>
+      <li>Insider trades are a saved snapshot of open-market trades from SEC Form 4 filings (US companies) and SEDI filings (Canadian companies). Option exercises and grants are left out.</li>
+    </ul>
+  </details>
+</div>
+
+<script src="calcs.js"></script>
+<script src="draw.js"></script>
+<script src="now.js"></script>
+
+</div>
+<section class="dash-sources-wrap" aria-labelledby="src-h">
+  <h2 id="src-h">Where the numbers come from</h2>
+  <div id="dash-sources">—</div>
+</section>
+</body>
+</html>

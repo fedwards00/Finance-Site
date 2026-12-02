@@ -1,0 +1,158 @@
+co,date,insider,role,side,note,shares,price,value,ccy,url
+wcp,2026-11-23,Bullin,Insider (SEDI filing),Buy,,6700,15.91,106597,CAD,https://money.tmx.com/quote/WCP/company
+wcp,2026-11-06,Kang,Insider (SEDI filing),Buy,,5000,16.58,82900,CAD,https://money.tmx.com/quote/WCP/company
+wcp,2026-11-05,Fagerheim,Insider (SEDI filing),Buy,,5000,17.33,86650,CAD,https://money.tmx.com/quote/WCP/company
+wcp,2026-11-05,Zdunich,Insider (SEDI filing),Buy,,7000,16.9,118300,CAD,https://money.tmx.com/quote/WCP/company
+wcp,2026-11-04,Kang,Insider (SEDI filing),Buy,,3100,17.85,55335,CAD,https://money.tmx.com/quote/WCP/company
+wcp,2026-11-04,Fagerheim,Insider (SEDI filing),Buy,,5000,17.39,86950,CAD,https://money.tmx.com/quote/WCP/company
+wcp,2026-11-02,Kang,Insider (SEDI filing),Buy,,5000,18.78,93900,CAD,https://money.tmx.com/quote/WCP/company
+wcp,2026-11-02,Fagerheim,Insider (SEDI filing),Buy,,10000,18.73,187300,CAD,https://money.tmx.com/quote/WCP/company
+wcp,2026-11-02,Wong,Insider (SEDI filing),Sell,,24625,18.46,454578,CAD,https://money.tmx.com/quote/WCP/company
+wcp,2026-07-06,Fagerheim,Insider (SEDI filing),Buy,,10000,14.46,144600,CAD,https://money.tmx.com/quote/WCP/company
+wcp,2026-07-06,Wong,Insider (SEDI filing),Buy,,7500,14.46,108450,CAD,https://money.tmx.com/quote/WCP/company
+wcp,2026-06-15,Tweit,Insider (SEDI filing),Buy,,3000,15.48,46440,CAD,https://money.tmx.com/quote/WCP/company
+wcp,2026-06-12,Fagerheim,Insider (SEDI filing),Buy,,5000,16.3,81500,CAD,https://money.tmx.com/quote/WCP/company
+wcp,2026-05-25,Tweit,Insider (SEDI filing),Buy,,3000,16.42,49260,CAD,https://money.tmx.com/quote/WCP/company
+wcp,2026-05-22,Tweit,Insider (SEDI filing),Buy,,3000,16.92,50760,CAD,https://money.tmx.com/quote/WCP/company
+wcp,2026-04-17,Fagerheim,Insider (SEDI filing),Sell,,500,13.66,6830,CAD,https://money.tmx.com/quote/WCP/company
+wcp,2026-04-17,Fagerheim,Insider (SEDI filing),Sell,,5000,13.76,68800,CAD,https://money.tmx.com/quote/WCP/company
+wcp,2026-04-17,Fagerheim,Insider (SEDI filing),Sell,,600,13.66,8196,CAD,https://money.tmx.com/quote/WCP/company
+nvda,2026-11-19,Teter Timothy S.,"EVP, GC, Sec",Sell,,30000,151.43,4542781,USD,https://www.sec.gov/Archives/edgar/data/1045810/000169684126000016/xslF345X03/wk-form4_1795470863.xml
+nvda,2026-09-21,Teter Timothy S.,"EVP, GC, Sec",Sell,,30460,222.8,6786533,USD,https://www.sec.gov/Archives/edgar/data/1045810/000169684126000014/xslF345X03/wk-form4_1790196985.xml
+nvda,2026-09-18,Stevens Mark A,Dir,Sell,,1366000,219.73,300147095,USD,https://www.sec.gov/Archives/edgar/data/1045810/000119903926000016/xslF345X03/wk-form4_1790110579.xml
+nvda,2026-09-17,Kress Colette,"EVP, CFO",Sell,,34918,219.05,7648632,USD,https://www.sec.gov/Archives/edgar/data/1045810/000158867026000014/xslF345X03/wk-form4_1789765959.xml
+nvda,2026-09-03,Stevens Mark A,Dir,Sell,,1022239,230.51,235636867,USD,https://www.sec.gov/Archives/edgar/data/1045810/000119903926000014/xslF345X03/wk-form4_1788901755.xml
+nvda,2026-08-31,Stevens Mark A,Dir,Sell,,1848501,222.26,410843671,USD,https://www.sec.gov/Archives/edgar/data/1045810/000119903926000012/xslF345X03/wk-form4_1788387031.xml
+nvda,2026-08-31,Teter Timothy S.,"EVP, GC, Sec",Sell,,30000,217.88,6536515,USD,https://www.sec.gov/Archives/edgar/data/1045810/000169684126000010/xslF345X03/wk-form4_1788386836.xml
+nvda,2026-06-18,Stevens Mark A,Dir,Sell,,885000,210.17,185999938,USD,https://www.sec.gov/Archives/edgar/data/1045810/000119903926000007/xslF345X03/wk-form4_1782247316.xml
+nvda,2026-06-03,Neal Stephen C,Dir,Sell,,15500,215.73,3343863,USD,https://www.sec.gov/Archives/edgar/data/1045810/000176867026000002/xslF345X03/wk-form4_1780693972.xml
+nvda,2026-06-02,Stevens Mark A,Dir,Sell,,1000000,221.1,221102600,USD,https://www.sec.gov/Archives/edgar/data/1045810/000119903926000005/xslF345X03/wk-form4_1780616062.xml
+nvda,2026-05-27,Dabiri John,Dir,Sell,,625,214.0,133750,USD,https://www.sec.gov/Archives/edgar/data/1045810/000181822426000004/xslF345X03/wk-form4_1780087807.xml
+nvda,2026-03-20,Stevens Mark A,Dir,Sell,,221682,173.68,38502524,USD,https://www.sec.gov/Archives/edgar/data/1045810/000119903926000003/xslF345X03/wk-form4_1774386816.xml
+nvda,2026-03-20,Robertson Donald F Jr,Principal Accounting Officer,Sell,,5396,174.75,942944,USD,https://www.sec.gov/Archives/edgar/data/1045810/000152611126000005/xslF345X03/wk-form4_1774051982.xml
+nvda,2026-03-20,Kress Colette,"EVP, CFO",Sell,,62650,174.89,10956706,USD,https://www.sec.gov/Archives/edgar/data/1045810/000158867026000010/xslF345X03/wk-form4_1774051632.xml
+nvda,2026-03-19,Shah Aarti S.,Dir,Sell,,19000,176.71,3357549,USD,https://www.sec.gov/Archives/edgar/data/1045810/000172529226000002/xslF345X03/wk-form4_1774052040.xml
+nvda,2026-03-18,Puri Ajay K,"EVP, Worldwide Field Ops",Sell,,300000,182.25,54676140,USD,https://www.sec.gov/Archives/edgar/data/1045810/000134784226000011/xslF345X03/wk-form4_1774051696.xml
+nvda,2026-03-13,Dabiri John,Dir,Sell,,3004,184.9,555440,USD,https://www.sec.gov/Archives/edgar/data/1045810/000181822426000002/xslF345X03/wk-form4_1773781935.xml
+nvda,2026-03-10,Puri Ajay K,"EVP, Worldwide Field Ops",Sell,,300000,182.52,54756044,USD,https://www.sec.gov/Archives/edgar/data/1045810/000134784226000009/xslF345X03/wk-form4_1773267054.xml
+nvda,2026-02-04,Kress Colette,"EVP, CFO",Sell,,47640,175.72,8371233,USD,https://www.sec.gov/Archives/edgar/data/1045810/000158867026000004/xslF345X03/wk-form4_1770415598.xml
+nvda,2026-01-21,Puri Ajay K,"EVP, Worldwide Field Ops",Sell,,200000,180.04,36007160,USD,https://www.sec.gov/Archives/edgar/data/1045810/000134784226000004/xslF345X03/wk-form4_1769205892.xml
+nvda,2026-01-13,Kress Colette,"EVP, CFO",Sell,,47640,184.92,8809582,USD,https://www.sec.gov/Archives/edgar/data/1045810/000158867026000002/xslF345X03/wk-form4_1768514622.xml
+nvda,2026-01-07,Puri Ajay K,"EVP, Worldwide Field Ops",Sell,,200000,187.82,37563619,USD,https://www.sec.gov/Archives/edgar/data/1045810/000134784226000002/xslF345X03/wk-form4_1767996327.xml
+nvda,2026-01-02,Robertson Donald F Jr,Principal Accounting Officer,Sell,,80000,189.85,15187742,USD,https://www.sec.gov/Archives/edgar/data/1045810/000152611126000002/xslF345X03/wk-form4_1767737078.xml
+nvda,2025-12-19,Stevens Mark A,Dir,Sell,,222500,180.17,40087380,USD,https://www.sec.gov/Archives/edgar/data/1045810/000119903925000015/xslF345X03/wk-form4_1766450107.xml
+nvda,2025-12-19,Robertson Donald F Jr,Principal Accounting Officer,Sell,,24590,179.98,4425727,USD,https://www.sec.gov/Archives/edgar/data/1045810/000152611125000011/xslF345X03/wk-form4_1766449930.xml
+nvda,2025-12-15,Jones Harvey C,Dir,Sell,,250000,177.33,44333450,USD,https://www.sec.gov/Archives/edgar/data/1045810/000119765025000009/xslF345X03/wk-form4_1766008616.xml
+nvda,2025-12-12,Kress Colette,"EVP, CFO",Sell,,50500,178.12,8994793,USD,https://www.sec.gov/Archives/edgar/data/1045810/000158867025000015/xslF345X03/wk-form4_1765591487.xml
+nvda,2025-12-10,Shoquist Debora,"EVP, Operations",Sell,,229840,180.19,41414515,USD,https://www.sec.gov/Archives/edgar/data/1045810/000128385425000011/xslF345X03/wk-form4_1765591964.xml
+nvda,2025-12-09,Shoquist Debora,"EVP, Operations",Sell,,80000,184.65,14771657,USD,https://www.sec.gov/Archives/edgar/data/1045810/000128385425000009/xslF345X03/wk-form4_1765410571.xml
+nvda,2025-12-05,Stevens Mark A,Dir,Sell,,350000,181.73,63604065,USD,https://www.sec.gov/Archives/edgar/data/1045810/000119903925000012/xslF345X03/wk-form4_1765316225.xml
+nvda,2025-12-02,Seawell A Brooke,Dir,Sell,,12728,183.93,2341117,USD,https://www.sec.gov/Archives/edgar/data/1045810/000119765225000009/xslF345X03/wk-form4_1764884607.xml
+now,2026-11-18,Canney Jacqueline P,"Chief People, AI Enblmt. Offic",Sell,Sale after option exercise,474,93.0,44082,USD,https://www.sec.gov/Archives/edgar/data/1373715/000164960926000043/xslF345X03/wk-form4_1795122657.xml
+now,2026-11-16,Canney Jacqueline P,"Chief People, AI Enblmt. Offic",Sell,Sale after option exercise,2475,101.03,250049,USD,https://www.sec.gov/Archives/edgar/data/1373715/000164960926000041/xslF345X03/wk-form4_1794959557.xml
+now,2026-11-09,Canney Jacqueline P,"Chief People, AI Enblmt. Offic",Sell,Sale after option exercise,1289,101.7,131091,USD,https://www.sec.gov/Archives/edgar/data/1373715/000164960926000039/xslF345X03/wk-form4_1794358385.xml
+now,2026-08-31,Fipps Paul,"Pres, Global Customer Ops",Sell,,2034,147.88,300777,USD,https://www.sec.gov/Archives/edgar/data/1373715/000166742226000036/xslF345X03/wk-form4_1788301759.xml
+now,2026-08-28,Canney Jacqueline P,"Chief People, AI Enblmt. Offic",Sell,,7847,138.0,1082886,USD,https://www.sec.gov/Archives/edgar/data/1373715/000164960926000035/xslF345X03/wk-form4_1788301754.xml
+now,2026-08-27,Chamberlain Paul Edward,Dir,Sell,,2700,135.5,365851,USD,https://www.sec.gov/Archives/edgar/data/1373715/000165977426000012/xslF345X03/wk-form4_1788208314.xml
+now,2026-08-13,Chamberlain Paul Edward,Dir,Sell,,1500,125.6,188400,USD,https://www.sec.gov/Archives/edgar/data/1373715/000165977426000010/xslF345X03/wk-form4_1786998908.xml
+now,2026-05-28,Briggs Teresa,Dir,Sell,,1595,108.7,173377,USD,https://www.sec.gov/Archives/edgar/data/1373715/000176765926000008/xslF345X03/wk-form4_1780346799.xml
+now,2026-05-18,Fipps Paul,"Pres, Global Customer Ops",Sell,Sale after option exercise,1048,98.51,103238,USD,https://www.sec.gov/Archives/edgar/data/1373715/000166742226000027/xslF345X03/wk-form4_1779149019.xml
+now,2026-05-14,Sands Anita M,Dir,Sell,,16445,90.14,1482402,USD,https://www.sec.gov/Archives/edgar/data/1373715/000158984926000002/xslF345X03/wk-form4_1779149013.xml
+now,2026-05-14,Chamberlain Paul Edward,Dir,Sell,,1500,87.23,130845,USD,https://www.sec.gov/Archives/edgar/data/1373715/000165977426000004/xslF345X03/wk-form4_1779148995.xml
+now,2026-05-08,Fipps Paul,"Pres, Global Customer Ops",Sell,,151,90.47,13661,USD,https://www.sec.gov/Archives/edgar/data/1373715/000166742226000025/xslF345X03/wk-form4_1778617360.xml
+now,2026-04-24,Canney Jacqueline P,"Chief People, AI Enblmt. Offic",Sell,,8927,89.6,799868,USD,https://www.sec.gov/Archives/edgar/data/1373715/000164960926000019/xslF345X03/wk-form4_1777407136.xml
+now,2026-02-27,McDermott William R,"COB, CEO",Buy,,28682,104.6,3000058,USD,https://www.sec.gov/Archives/edgar/data/1373715/000133494426000020/xslF345X03/wk-form4_1772485860.xml
+now,2026-02-23,Fipps Paul,"Pres, Global Customer Ops",Sell,,3696,101.77,376142,USD,https://www.sec.gov/Archives/edgar/data/1373715/000166742226000021/xslF345X03/wk-form4_1772055142.xml
+now,2026-02-18,Fipps Paul,"Pres, Global Customer Ops",Sell,Sale after option exercise,9641,105.93,1021271,USD,https://www.sec.gov/Archives/edgar/data/1373715/000166742226000019/xslF345X03/wk-form4_1771549598.xml
+now,2026-02-13,McBride Kevin Thomas,Principal Accounting Officer,Sell,,1400,105.71,147994,USD,https://www.sec.gov/Archives/edgar/data/1373715/000172337426000008/xslF345X03/wk-form4_1771027219.xml
+now,2026-02-12,Chamberlain Paul Edward,Dir,Sell,,1500,101.17,151755,USD,https://www.sec.gov/Archives/edgar/data/1373715/000165977426000002/xslF345X03/wk-form4_1771016967.xml
+now,2025-12-05,Mastantuono Gina,"Pres, CFO",Sell,,415,850.0,352750,USD,https://www.sec.gov/Archives/edgar/data/1373715/000146539125000023/xslF345X03/wk-form4_1765321917.xml
+googl,2026-10-29,Arnold Frances,Dir,Sell,,82,284.0,23288,USD,https://www.sec.gov/Archives/edgar/data/1652044/000119312526442116/xslF345X03/ownership.xml
+googl,2026-09-30,Arnold Frances,Dir,Sell,,83,340.45,28257,USD,https://www.sec.gov/Archives/edgar/data/1652044/000119312526412669/xslF345X03/ownership.xml
+googl,2026-08-28,Arnold Frances,Dir,Sell,,82,337.71,27692,USD,https://www.sec.gov/Archives/edgar/data/1652044/000119312526377149/xslF345X03/ownership.xml
+googl,2026-07-30,Arnold Frances,Dir,Sell,,82,333.39,27338,USD,https://www.sec.gov/Archives/edgar/data/1652044/000119312526326284/xslF345X03/ownership.xml
+googl,2026-07-29,Saraci Marsida,"VP, Chief Accounting Officer",Sell,,449,333.2,149607,USD,https://www.sec.gov/Archives/edgar/data/1652044/000119312526324312/xslF345X03/ownership.xml
+googl,2026-06-30,Arnold Frances,Dir,Sell,,112,351.28,39343,USD,https://www.sec.gov/Archives/edgar/data/1652044/000119312526290710/xslF345X03/ownership.xml
+googl,2026-06-29,Walker John Kent,"Pres, Global Affairs, CLO",Sell,,8998,349.29,3142916,USD,https://www.sec.gov/Archives/edgar/data/1652044/000119312526292904/xslF345X03/ownership.xml
+googl,2026-06-26,Saraci Marsida,"VP, Chief Accounting Officer",Sell,,449,341.72,153432,USD,https://www.sec.gov/Archives/edgar/data/1652044/000119312526289028/xslF345X03/ownership.xml
+googl,2026-06-15,Hennessy John L.,Dir,Sell,,1050,368.63,387063,USD,https://www.sec.gov/Archives/edgar/data/1652044/000119312526276111/xslF345X03/ownership.xml
+googl,2026-05-29,Arnold Frances,Dir,Sell,,102,381.0,38862,USD,https://www.sec.gov/Archives/edgar/data/1652044/000119312526252002/xslF345X03/ownership.xml
+googl,2026-05-15,Hennessy John L.,Dir,Sell,,1050,393.26,412920,USD,https://www.sec.gov/Archives/edgar/data/1652044/000119312526231383/xslF345X03/ownership.xml
+googl,2026-04-30,Arnold Frances,Dir,Sell,,102,371.0,37842,USD,https://www.sec.gov/Archives/edgar/data/1652044/000119312526201851/xslF345X03/ownership.xml
+googl,2026-04-15,Hennessy John L.,Dir,Sell,,1050,331.65,348232,USD,https://www.sec.gov/Archives/edgar/data/1652044/000119312526162189/xslF345X03/ownership.xml
+googl,2026-04-01,O'Toole Amie Thuener,"VP, Chief Accounting Officer",Sell,,617,289.63,178702,USD,https://www.sec.gov/Archives/edgar/data/1652044/000119312526142372/xslF345X03/ownership.xml
+googl,2026-03-30,Arnold Frances,Dir,Sell,,102,275.19,28069,USD,https://www.sec.gov/Archives/edgar/data/1652044/000119312526135258/xslF345X03/ownership.xml
+googl,2026-03-27,Walker John Kent,"Pres, Global Affairs, CLO",Sell,,8993,275.89,2481117,USD,https://www.sec.gov/Archives/edgar/data/1652044/000119312526135334/xslF345X03/ownership.xml
+googl,2026-03-04,Pichai Sundar,CEO,Sell,,32500,303.38,9859694,USD,https://www.sec.gov/Archives/edgar/data/1652044/000119312526097008/xslF345X03/ownership.xml
+googl,2026-03-03,O'Toole Amie Thuener,"VP, Chief Accounting Officer",Sell,,955,298.0,284590,USD,https://www.sec.gov/Archives/edgar/data/1652044/000119312526091912/xslF345X03/ownership.xml
+googl,2026-03-02,Arnold Frances,Dir,Sell,,112,302.99,33935,USD,https://www.sec.gov/Archives/edgar/data/1652044/000119312526091916/xslF345X03/ownership.xml
+googl,2026-02-18,Pichai Sundar,CEO,Sell,,32500,303.92,9877262,USD,https://www.sec.gov/Archives/edgar/data/1652044/000119312526061632/xslF345X03/ownership.xml
+googl,2026-02-17,Walker John Kent,"Pres, Global Affairs, CLO",Sell,,47574,301.46,14341414,USD,https://www.sec.gov/Archives/edgar/data/1652044/000119312526060024/xslF345X03/ownership.xml
+googl,2026-02-13,Hennessy John L.,Dir,Sell,,600,306.73,184037,USD,https://www.sec.gov/Archives/edgar/data/1652044/000119312526055574/xslF345X03/ownership.xml
+googl,2026-02-04,Pichai Sundar,CEO,Sell,,32500,335.18,10893259,USD,https://www.sec.gov/Archives/edgar/data/1652044/000119312526041594/xslF345X03/ownership.xml
+googl,2026-02-02,O'Toole Amie Thuener,"VP, Chief Accounting Officer",Sell,,933,336.55,314001,USD,https://www.sec.gov/Archives/edgar/data/1652044/000119312526036148/xslF345X03/ownership.xml
+googl,2026-01-29,Arnold Frances,Dir,Sell,,102,340.0,34680,USD,https://www.sec.gov/Archives/edgar/data/1652044/000119312526032283/xslF345X03/ownership.xml
+googl,2026-01-21,Pichai Sundar,CEO,Sell,,32500,327.3,10637368,USD,https://www.sec.gov/Archives/edgar/data/1652044/000119312526021420/xslF345X03/ownership.xml
+googl,2026-01-13,Hennessy John L.,Dir,Sell,,600,337.52,202514,USD,https://www.sec.gov/Archives/edgar/data/1652044/000119312526014378/xslF345X03/ownership.xml
+googl,2026-01-07,Pichai Sundar,CEO,Sell,,32500,321.22,10439486,USD,https://www.sec.gov/Archives/edgar/data/1652044/000119312526007914/xslF345X03/ownership.xml
+googl,2025-12-31,Arnold Frances,Dir,Sell,,102,313.45,31972,USD,https://www.sec.gov/Archives/edgar/data/1652044/000119312525338435/xslF345X03/ownership.xml
+googl,2025-12-30,Walker John Kent,"Pres, Global Affairs, CLO",Sell,,17829,314.89,5614095,USD,https://www.sec.gov/Archives/edgar/data/1652044/000119312525337462/xslF345X03/ownership.xml
+googl,2025-12-15,Pichai Sundar,CEO,Sell,,32500,299.8,9743373,USD,https://www.sec.gov/Archives/edgar/data/1652044/000119312525323357/xslF345X03/ownership.xml
+googl,2025-12-15,Hennessy John L.,Dir,Sell,,600,308.19,184915,USD,https://www.sec.gov/Archives/edgar/data/1652044/000119312525323314/xslF345X03/ownership.xml
+googl,2025-12-15,O'Toole Amie Thuener,"VP, Chief Accounting Officer",Sell,,2778,312.3,867569,USD,https://www.sec.gov/Archives/edgar/data/1652044/000119312525323246/xslF345X03/ownership.xml
+googl,2025-12-03,Pichai Sundar,CEO,Sell,,32500,319.5,10383861,USD,https://www.sec.gov/Archives/edgar/data/1652044/000119312525310054/xslF345X03/ownership.xml
+googl,2025-12-02,O'Toole Amie Thuener,"VP, Chief Accounting Officer",Sell,,954,317.0,302418,USD,https://www.sec.gov/Archives/edgar/data/1652044/000119312525305621/xslF345X03/ownership.xml
+googl,2025-12-01,Arnold Frances,Dir,Sell,,102,317.66,32401,USD,https://www.sec.gov/Archives/edgar/data/1652044/000119312525305547/xslF345X03/ownership.xml
+bte,2026-06-02,Reynish,Insider (SEDI filing),Sell,,77600,6.85,531560,CAD,https://money.tmx.com/quote/BTE/company
+bte,2026-04-02,Frechette,Insider (SEDI filing),Buy,,8500,5.84,49640,CAD,https://money.tmx.com/quote/BTE/company
+bte,2026-03-30,Lundberg,Insider (SEDI filing),Buy,,5300,6.16,32648,CAD,https://money.tmx.com/quote/BTE/company
+bte,2026-03-30,Lundberg,Insider (SEDI filing),Buy,,11000,6.15,67650,CAD,https://money.tmx.com/quote/BTE/company
+bte,2026-03-20,Kalmakoff,Insider (SEDI filing),Buy,,15000,5.73,85950,CAD,https://money.tmx.com/quote/BTE/company
+bte,2026-03-20,Maclean,Insider (SEDI filing),Buy,,10000,5.73,57300,CAD,https://money.tmx.com/quote/BTE/company
+bte,2025-12-30,Lundberg,Insider (SEDI filing),Buy,,11500,4.36,50140,CAD,https://money.tmx.com/quote/BTE/company
+bte,2025-12-24,Bly,Insider (SEDI filing),Buy,,20000,4.5,90000,CAD,https://money.tmx.com/quote/BTE/company
+amzn,2026-11-23,Jassy Andrew R,"Pres, CEO",Sell,Sale after option exercise,20000,256.34,5126831,USD,https://www.sec.gov/Archives/edgar/data/1018724/000137454526000012/xslF345X03/wk-form4_1795563957.xml
+amzn,2026-11-23,Garman Matthew S,CEO Amazon Web Services,Sell,Sale after option exercise,14541,256.47,3729332,USD,https://www.sec.gov/Archives/edgar/data/1018724/000202481326000012/xslF345X03/wk-form4_1795563607.xml
+amzn,2026-11-23,Herrington Douglas J,CEO Worldwide Amazon Stores,Sell,Sale after option exercise,6362,255.21,1623658,USD,https://www.sec.gov/Archives/edgar/data/1018724/000193600626000032/xslF345X03/wk-form4_1795563271.xml
+amzn,2026-11-23,Zapolsky David,SVP,Sell,Sale after option exercise,15430,253.91,3917827,USD,https://www.sec.gov/Archives/edgar/data/1018724/000155797926000010/xslF345X03/wk-form4_1795562881.xml
+amzn,2026-11-23,Olsavsky Brian T,"SVP, CFO",Sell,Sale after option exercise,6172,260.0,1604720,USD,https://www.sec.gov/Archives/edgar/data/1018724/000163990226000010/xslF345X03/wk-form4_1795562447.xml
+amzn,2026-11-23,Reynolds Shelley,VP,Sell,Sale after option exercise,2343,255.17,597863,USD,https://www.sec.gov/Archives/edgar/data/1018724/000101872426000058/xslF345X03/wk-form4_1795562035.xml
+amzn,2026-11-18,Huttenlocher Daniel P,Dir,Sell,,783,259.63,203290,USD,https://www.sec.gov/Archives/edgar/data/1018724/000101872426000056/xslF345X03/wk-form4_1795209411.xml
+amzn,2026-11-16,Herrington Douglas J,CEO Worldwide Amazon Stores,Sell,Sale after option exercise,3741,261.08,976711,USD,https://www.sec.gov/Archives/edgar/data/1018724/000193600626000030/xslF345X03/wk-form4_1794951971.xml
+amzn,2026-11-02,Herrington Douglas J,CEO Worldwide Amazon Stores,Sell,,1000,243.47,243470,USD,https://www.sec.gov/Archives/edgar/data/1018724/000193600626000028/xslF345X03/wk-form4_1793831214.xml
+amzn,2026-10-01,Herrington Douglas J,CEO Worldwide Amazon Stores,Sell,,1000,251.5,251500,USD,https://www.sec.gov/Archives/edgar/data/1018724/000193600626000026/xslF345X03/wk-form4_1791230893.xml
+amzn,2026-08-21,Jassy Andrew R,"Pres, CEO",Sell,Sale after option exercise,20000,259.01,5180213,USD,https://www.sec.gov/Archives/edgar/data/1018724/000137454526000010/xslF345X03/wk-form4_1787692115.xml
+amzn,2026-08-21,Garman Matthew S,CEO Amazon Web Services,Sell,Sale after option exercise,14541,259.06,3766920,USD,https://www.sec.gov/Archives/edgar/data/1018724/000202481326000010/xslF345X03/wk-form4_1787691690.xml
+amzn,2026-08-21,Herrington Douglas J,CEO Worldwide Amazon Stores,Sell,Sale after option exercise,6362,259.01,1647810,USD,https://www.sec.gov/Archives/edgar/data/1018724/000193600626000022/xslF345X03/wk-form4_1787691176.xml
+amzn,2026-08-21,Zapolsky David,SVP,Sell,Sale after option exercise,15430,259.52,4004345,USD,https://www.sec.gov/Archives/edgar/data/1018724/000155797926000008/xslF345X03/wk-form4_1787690696.xml
+amzn,2026-08-21,Olsavsky Brian T,"SVP, CFO",Sell,Sale after option exercise,6172,260.31,1606633,USD,https://www.sec.gov/Archives/edgar/data/1018724/000163990226000008/xslF345X03/wk-form4_1787690246.xml
+amzn,2026-08-21,Reynolds Shelley,VP,Sell,Sale after option exercise,2343,259.01,606854,USD,https://www.sec.gov/Archives/edgar/data/1018724/000139733326000006/xslF345X03/wk-form4_1787689790.xml
+amzn,2026-08-17,Herrington Douglas J,CEO Worldwide Amazon Stores,Sell,Sale after option exercise,3741,262.76,982993,USD,https://www.sec.gov/Archives/edgar/data/1018724/000193600626000020/xslF345X03/wk-form4_1787174724.xml
+amzn,2026-08-03,Herrington Douglas J,CEO Worldwide Amazon Stores,Sell,,1000,278.39,278390,USD,https://www.sec.gov/Archives/edgar/data/1018724/000101872426000030/xslF345X03/wk-form4_1785962562.xml
+amzn,2026-08-03,Bezos Jeffrey P,Exec Chair,Sell,,1209649,286.41,346453514,USD,https://www.sec.gov/Archives/edgar/data/1018724/000101872426000028/xslF345X03/wk-form4_1785962062.xml
+amzn,2026-07-01,Herrington Douglas J,CEO Worldwide Amazon Stores,Sell,,1000,239.77,239770,USD,https://www.sec.gov/Archives/edgar/data/1018724/000101872426000022/xslF345X03/wk-form4_1783023822.xml
+amzn,2026-06-01,Herrington Douglas J,CEO Worldwide Amazon Stores,Sell,,1000,266.19,266190,USD,https://www.sec.gov/Archives/edgar/data/1018724/000193600626000018/xslF345X03/wk-form4_1780518424.xml
+amzn,2026-05-21,Jassy Andrew R,"Pres, CEO",Sell,Sale after option exercise,20000,263.42,5268342,USD,https://www.sec.gov/Archives/edgar/data/1018724/000137454526000008/xslF345X03/wk-form4_1779835625.xml
+amzn,2026-05-21,Garman Matthew S,CEO Amazon Web Services,Sell,Sale after option exercise,15467,263.4,4073956,USD,https://www.sec.gov/Archives/edgar/data/1018724/000202481326000008/xslF345X03/wk-form4_1779835185.xml
+amzn,2026-05-21,Herrington Douglas J,CEO Worldwide Amazon Stores,Sell,Sale after option exercise,6370,262.39,1671439,USD,https://www.sec.gov/Archives/edgar/data/1018724/000101872426000020/xslF345X03/wk-form4_1779834787.xml
+amzn,2026-05-21,Zapolsky David,SVP,Sell,Sale after option exercise,15450,266.49,4117252,USD,https://www.sec.gov/Archives/edgar/data/1018724/000155797926000006/xslF345X03/wk-form4_1779834363.xml
+amzn,2026-05-21,Reynolds Shelley,VP,Sell,Sale after option exercise,2363,262.38,620003,USD,https://www.sec.gov/Archives/edgar/data/1018724/000101872426000018/xslF345X03/wk-form4_1779833555.xml
+amzn,2026-05-15,Garman Matthew S,CEO Amazon Web Services,Sell,Sale after option exercise,11475,262.66,3013973,USD,https://www.sec.gov/Archives/edgar/data/1018724/000202481326000006/xslF345X03/wk-form4_1779225197.xml
+amzn,2026-05-15,Herrington Douglas J,CEO Worldwide Amazon Stores,Sell,Sale after option exercise,3742,262.59,982602,USD,https://www.sec.gov/Archives/edgar/data/1018724/000193600626000016/xslF345X03/wk-form4_1779224693.xml
+amzn,2026-05-04,Jassy Andrew R,"Pres, CEO",Sell,,31352,275.0,8621800,USD,https://www.sec.gov/Archives/edgar/data/1018724/000137454526000006/xslF345X03/wk-form4_1778100121.xml
+amzn,2026-05-01,Herrington Douglas J,CEO Worldwide Amazon Stores,Sell,,28500,274.67,7828150,USD,https://www.sec.gov/Archives/edgar/data/1018724/000193600626000014/xslF345X03/wk-form4_1778013858.xml
+amzn,2026-04-30,Rubinstein Jonathan,Dir,Sell,,3706,273.02,1011812,USD,https://www.sec.gov/Archives/edgar/data/1018724/000120952226000008/xslF345X03/wk-form4_1777928327.xml
+amzn,2026-04-24,Rubinstein Jonathan,Dir,Sell,,3849,260.0,1000740,USD,https://www.sec.gov/Archives/edgar/data/1018724/000120952226000006/xslF345X03/wk-form4_1777408932.xml
+amzn,2026-04-17,Jassy Andrew R,"Pres, CEO",Sell,,31000,255.0,7905000,USD,https://www.sec.gov/Archives/edgar/data/1018724/000137454526000004/xslF345X03/wk-form4_1776804668.xml
+amzn,2026-04-14,Herrington Douglas J,CEO Worldwide Amazon Stores,Sell,,20500,245.0,5022500,USD,https://www.sec.gov/Archives/edgar/data/1018724/000193600626000012/xslF345X03/wk-form4_1776377549.xml
+amzn,2026-04-01,Herrington Douglas J,CEO Worldwide Amazon Stores,Sell,,1000,210.5,210500,USD,https://www.sec.gov/Archives/edgar/data/1018724/000101872426000010/xslF345X03/wk-form4_1775248886.xml
+amzn,2026-03-02,Herrington Douglas J,CEO Worldwide Amazon Stores,Sell,,1000,204.25,204250,USD,https://www.sec.gov/Archives/edgar/data/1018724/000193600626000008/xslF345X03/wk-form4_1772662645.xml
+amzn,2026-02-23,Jassy Andrew R,"Pres, CEO",Sell,Sale after option exercise,19872,205.18,4077378,USD,https://www.sec.gov/Archives/edgar/data/1018724/000137454526000002/xslF345X03/wk-form4_1771973054.xml
+amzn,2026-02-23,Garman Matthew S,CEO Amazon Web Services,Sell,Sale after option exercise,17751,205.22,3642842,USD,https://www.sec.gov/Archives/edgar/data/1018724/000202481326000002/xslF345X03/wk-form4_1771972671.xml
+amzn,2026-02-23,Zapolsky David,SVP,Sell,Sale after option exercise,17749,205.4,3645614,USD,https://www.sec.gov/Archives/edgar/data/1018724/000155797926000002/xslF345X03/wk-form4_1771972295.xml
+amzn,2026-02-23,Herrington Douglas J,CEO Worldwide Amazon Stores,Sell,Sale after option exercise,6835,205.82,1406785,USD,https://www.sec.gov/Archives/edgar/data/1018724/000193600626000006/xslF345X03/wk-form4_1771971530.xml
+amzn,2026-02-23,Reynolds Shelley,VP,Sell,Sale after option exercise,2695,205.9,554892,USD,https://www.sec.gov/Archives/edgar/data/1018724/000139733326000002/xslF345X03/wk-form4_1771971115.xml
+amzn,2026-02-17,Herrington Douglas J,CEO Worldwide Amazon Stores,Sell,Sale after option exercise,4784,198.37,948990,USD,https://www.sec.gov/Archives/edgar/data/1018724/000193600626000004/xslF345X03/wk-form4_1771456563.xml
+amzn,2026-02-12,Alexander Keith Brian,Dir,Sell,,900,203.88,183492,USD,https://www.sec.gov/Archives/edgar/data/1018724/000165971926000002/xslF345X03/wk-form4_1771362440.xml
+amzn,2026-02-11,Herrington Douglas J,CEO Worldwide Amazon Stores,Sell,,1000,208.0,208000,USD,https://www.sec.gov/Archives/edgar/data/1018724/000193600626000002/xslF345X03/wk-form4_1771020517.xml
+amzn,2025-12-01,Herrington Douglas J,CEO Worldwide Amazon Stores,Sell,,2500,233.22,583050,USD,https://www.sec.gov/Archives/edgar/data/1018724/000193600625000009/xslF345X03/wk-form4_1764799214.xml

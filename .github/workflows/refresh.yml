@@ -1,0 +1,47 @@
+# Refreshes price and CPI snapshots and commits them. Cloudflare Pages redeploys on the push.
+#
+# Off by default: it only runs when you press "Run workflow" on the Actions tab.
+# To run it on a schedule, uncomment the `schedule` block below.
+#
+# Needs repository secrets (Settings > Secrets and variables > Actions):
+#   EODHD_API_KEY         (required for prices)
+#   ALPHAVANTAGE_API_KEY  (optional, US CPI)
+name: Refresh data
+
+on:
+  workflow_dispatch:
+  # schedule:
+  #   # 11:00 UTC on the 2nd of each month, after month-end closes are final
+  #   - cron: "0 11 2 * *"
+  #   # or weekdays after the close, to keep 1D to 1Y current:
+  #   # - cron: "30 22 * * 1-5"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-data
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Refresh snapshots
+        env:
+          EODHD_API_KEY: ${{ secrets.EODHD_API_KEY }}
+          ALPHAVANTAGE_API_KEY: ${{ secrets.ALPHAVANTAGE_API_KEY }}
+        run: python3 scripts/refresh.py
+      - name: Commit changes
+        run: |
+          if git diff --quiet; then echo "No data changed."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add watchlist/data fundamentals/data
+          git commit -m "Refresh data snapshots ($(date -u +%Y-%m-%d))"
+          git push

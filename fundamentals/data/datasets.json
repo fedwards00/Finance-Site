@@ -1,0 +1,141 @@
+{
+  "title": "Fundamentals and risk",
+  "params": {
+    "co": "now",
+    "nb": "nov27",
+    "nn": 10,
+    "nr": 9,
+    "nv": "oe",
+    "w": {}
+  },
+  "datasets": {
+    "co_assess": {
+      "title": "Company assessments (Claude's)",
+      "description": "Claude's assessment of Alphabet, Amazon, NVIDIA, TSMC, Baytex and Whitecap, Dec 1, 2026: verdict and outlook, scorecard, a short note for each chart and table, key risks, indicators, limits and sources. Each line is marked as a sourced fact, an estimate or Claude's view.",
+      "updated": "2026-12-01T20:00:00Z",
+      "schedule": "Updated when you ask Claude to refresh the company assessments.",
+      "file": "co_assess.json",
+      "format": "json"
+    },
+    "co_cases": {
+      "title": "Company growth paths (Claude)",
+      "description": "Four assumed paths per company for the expected-return chart: starting and year-10 growth (or a year-by-year path), year-10 margin, and for Baytex and Whitecap an oil-price multiplier on today's spare cash. Claude's judgement, not forecasts.",
+      "updated": "2026-12-01T20:00:00Z",
+      "schedule": "Updated when you ask Claude to refresh the company assessments, after a new quarter.",
+      "file": "co_cases.json",
+      "format": "json"
+    },
+    "co_hist": {
+      "title": "Company valuation history",
+      "description": "Month-end company value \u00f7 last-12-months operating profit since Oct 2020 for Alphabet, Amazon, NVIDIA and TSMC, from the saved month-end prices and quarterly results (TSMC converted at FRED monthly NT$ rates). The row marked current uses the Nov 30, 2026 close.",
+      "updated": "2026-12-01T20:00:00Z",
+      "schedule": "Updated when you ask Claude to refresh the company assessments, after a new quarter.",
+      "file": "co_hist.json",
+      "format": "json"
+    },
+    "co_model": {
+      "title": "Company valuation inputs (Claude)",
+      "description": "One row per stock other than ServiceNow (Alphabet, Amazon, NVIDIA, TSMC, Baytex, Whitecap): Nov 30, 2026 price, shares, net debt (debt minus cash), company value, last-12-months revenue and operating profit, the earning power used for expected returns, long-run growth after year 10, and the 10-year Treasury yield (4.93%, Nov 30). US$ millions except Baytex and Whitecap (C$ millions); TSMC converted from NT$.",
+      "updated": "2026-12-01T20:00:00Z",
+      "schedule": "Updated when you ask Claude to refresh the company assessments, after a new quarter.",
+      "file": "co_model.json",
+      "format": "json"
+    },
+    "co_ops": {
+      "title": "Company business indicators",
+      "description": "Quarterly segment figures from company results releases: Alphabet Search, YouTube and Cloud growth and Cloud margin; Amazon AWS, ads and stores growth and segment margins; NVIDIA data-centre and total growth and margins; TSMC growth, AI share and margins; Baytex and Whitecap production, shares and cash per share; with latest guidance.",
+      "updated": "2026-12-01T20:00:00Z",
+      "schedule": "Updated when you ask Claude to refresh the company assessments, after a new quarter.",
+      "file": "co_ops.json",
+      "format": "json"
+    },
+    "co_peers": {
+      "title": "Company peer comparison",
+      "description": "Operating margin, company value \u00f7 sales, operating profit and EBITDA, and forward P/E for each stock and two peers, from stockanalysis.com (Oct 14 to Nov 24, 2026); Baytex is Claude's estimate.",
+      "updated": "2026-12-01T20:00:00Z",
+      "schedule": "Updated when you ask Claude to refresh the company assessments, after a new quarter.",
+      "file": "co_peers.json",
+      "format": "json"
+    },
+    "insiders": {
+      "title": "Insider trades",
+      "description": "Open-market buys and sales by officers, directors and large holders, Dec 2025 to Nov 2026: US companies from SEC Form 4 filings via openinsider.com, Baytex and Whitecap from SEDI filings via TMX Money and insidertrades.com. A saved snapshot; TSMC files none.",
+      "updated": "2026-12-02T02:15:00Z",
+      "schedule": "Updated when you ask Claude to refresh insider trades.",
+      "file": "insiders.csv",
+      "format": "csv"
+    },
+    "now_assessment": {
+      "title": "ServiceNow assessment (Claude's)",
+      "description": "Claude's assessment, Dec 1, 2026: verdict and outlook, scorecard, a short 'what it means' note for each chart and table, the six key risks, key indicators, limits and sources, and a note on insider trades. Each line is marked as a sourced fact, an estimate or Claude's view.",
+      "updated": "2026-12-01T20:00:00Z",
+      "schedule": "Updated when you ask Claude to refresh the ServiceNow assessment.",
+      "file": "now_assessment.json",
+      "format": "json"
+    },
+    "now_cases": {
+      "title": "ServiceNow fading-growth paths",
+      "description": "Four paths fixed before results were seen: starting revenue growth, growth in year 10, and the owner-earnings margin in year 10.",
+      "updated": "2026-12-01T00:00:00Z",
+      "schedule": "Changed only when you ask Claude to revise the paths.",
+      "file": "now_cases.json",
+      "format": "json"
+    },
+    "now_hist": {
+      "title": "ServiceNow month-end valuation history",
+      "description": "61 month-ends, Oct 2021 to Oct 2026: price, shares, market value, net debt, enterprise value, last-12-month revenue, operating income and spare cash after stock pay (operating cash flow \u2212 capital spending \u2212 stock pay), and the multiples of each. Alpha Vantage filings data corrected for lease debt and strategic investments.",
+      "updated": "2026-12-01T14:00:00Z",
+      "schedule": "Updated when you ask Claude to refresh the ServiceNow assessment.",
+      "file": "now_hist.json",
+      "format": "json"
+    },
+    "now_model": {
+      "title": "ServiceNow valuation inputs (Claude)",
+      "description": "Balance sheet at Sep 30, 2026 (shares, debt excluding leases, cash and investments), prices and enterprise value at Oct 30 and Nov 27, 2026, four measures of earning power, margins, the 1- and 5-year price breakdown inputs, and reference rates (organic growth estimates, management targets, 10-year Treasury). From the Q3 2026 10-Q and results release, checked by a separate fact-check.",
+      "updated": "2026-12-01T00:00:00Z",
+      "schedule": "Updated when you ask Claude to refresh the ServiceNow assessment, after a new quarter.",
+      "file": "now_model.json",
+      "format": "json"
+    },
+    "now_ops": {
+      "title": "ServiceNow quarterly operating metrics",
+      "description": "Q4 2024 to Q3 2026 plus the Q4 2026 guide: subscription revenue and growth, cRPO growth reported and Claude's estimate without acquisitions, RPO, renewal rate, customers over US$5M, GAAP and adjusted operating margin, GAAP subscription gross margin, stock pay and amortization as % of revenue, and management's guidance. From the quarterly results releases (link in each row).",
+      "updated": "2026-12-01T14:00:00Z",
+      "schedule": "Updated when you ask Claude to refresh the ServiceNow assessment, after a new quarter.",
+      "file": "now_ops.csv",
+      "format": "csv"
+    },
+    "now_peers": {
+      "title": "ServiceNow, Salesforce and Workday compared",
+      "description": "Latest quarter revenue and subscription growth, GAAP operating margin now and a year earlier (company releases), and EV/sales and EV/operating income (stockanalysis.com for peers, Nov 23\u201324, 2026; Claude's calculation for ServiceNow, Nov 27, 2026).",
+      "updated": "2026-12-01T00:00:00Z",
+      "schedule": "Updated when you ask Claude to refresh the ServiceNow assessment.",
+      "file": "now_peers.json",
+      "format": "json"
+    },
+    "prices": {
+      "title": "Month-end prices (Alpha Vantage)",
+      "description": "Month-end dividend- and split-adjusted closes for all 11 holdings and the CAD-per-USD rate, Oct 2016 to Nov 2026 (Nov 30 closes from EODHD, earlier months from Alpha Vantage).",
+      "updated": "2026-12-02T02:15:00Z",
+      "schedule": "Updated when you ask Claude to refresh the month-end prices, after a month ends.",
+      "file": "prices.csv",
+      "format": "csv"
+    },
+    "quarters": {
+      "title": "Quarterly results (Alpha Vantage)",
+      "description": "Last 28 quarters of revenue, operating income, net income, operating cash flow, capital spending, stock-based pay, shares outstanding, cash and debt for Alphabet, Amazon, NVIDIA, TSMC and ServiceNow, from company filings via Alpha Vantage, in each company's reporting currency.",
+      "updated": "2026-12-01T00:00:00Z",
+      "schedule": "Updated when you ask Claude to refresh the fundamentals, after companies report a new quarter.",
+      "file": "quarters.csv",
+      "format": "csv"
+    },
+    "sentiment": {
+      "title": "Motley Fool sentiment (saved)",
+      "description": "Overall lean and recent shift of Motley Fool coverage for each company, copied from the saved ratings on the Watchlist dashboard.",
+      "updated": "2026-11-28T00:00:00Z",
+      "schedule": "Updated when you ask Claude to refresh the Motley Fool summaries.",
+      "file": "sentiment.json",
+      "format": "json"
+    }
+  }
+}
