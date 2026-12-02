@@ -3,5 +3,8 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: no-referrer
 
-/*/data/*
+/watchlist/data/*
+  Cache-Control: no-cache
+
+/fundamentals/data/*
   Cache-Control: no-cache
