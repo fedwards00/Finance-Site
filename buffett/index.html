@@ -52,6 +52,18 @@
 .bf-list{margin:var(--cds-gap-sm) 0 0;padding-left:18px;line-height:1.6;max-width:95ch}
 .bf-list li{margin-bottom:6px}
 .bf-err{color:var(--color-bad)}
+.bf-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:var(--cds-gap-md)}
+.bf-chips button{font:inherit;font-size:var(--cds-font-size-body);min-height:36px;padding:4px 12px;border-radius:var(--cds-radius);border:1px solid var(--color-border-line);background:var(--color-panel);color:var(--color-fg);cursor:pointer}
+.bf-chips button[aria-pressed=true]{background:var(--color-fg);color:var(--color-panel);border-color:var(--color-fg)}
+.bf-fig{margin-top:var(--cds-gap-lg);padding:var(--cds-pad-md) 0;border-top:2px solid var(--color-fg);border-bottom:1px solid var(--color-border-line)}
+.bf-br{display:grid;grid-template-columns:minmax(9em,15em) minmax(0,1fr) 6.5em;gap:10px;align-items:center;padding:4px 0}
+.bf-br .bar{position:relative;height:22px}
+.bf-br .bar span{position:absolute;top:0;height:100%;border-radius:3px;transition:left .3s,width .3s}
+.bf-br .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:var(--cds-font-weight-medium)}
+.bf-br.tot{border-top:2px solid var(--color-fg);margin-top:4px;padding-top:8px;font-weight:var(--cds-font-weight-medium)}
+.bf-br .zero{position:absolute;top:-4px;bottom:-4px;width:1px;background:var(--cds-chart-axis)}
+@media(max-width:600px){.bf-br{grid-template-columns:8em minmax(0,1fr) 5.2em;font-size:var(--cds-font-size-caption)}}
+@media(prefers-reduced-motion:reduce){.bf-br .bar span{transition:none}}
 .bf-moat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:var(--cds-gap-md);margin-top:var(--cds-gap-md)}
 .bf-moat article{background:var(--color-bg);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-md);line-height:1.55}
 .bf-moat h3{margin:0 0 6px;font-size:var(--cds-font-size-body)}
@@ -122,7 +134,13 @@
       <div><h2 id="h-oe">Owner earnings, step by step</h2><p class="bf-sub">Net income + depreciation &amp; amortization ± other non-cash charges ± working-capital changes − maintenance capex. The first three lines add up to operating cash flow.</p></div>
       <select class="dash-select" id="c-co" aria-label="Company"></select>
     </div>
+    <div class="bf-chips" id="co-chips" role="group" aria-label="Company"></div>
     <div class="bf-note" id="co-note"></div>
+    <div class="bf-fig">
+      <h3 id="bridge-h" style="margin-top:0">From net income to owner earnings</h3>
+      <div id="bridge"></div>
+      <p class="bf-sub" id="bridge-note"></p>
+    </div>
     <div class="bf-two">
       <div>
         <h3 id="oe-h">Build-up</h3>

@@ -49,6 +49,8 @@
     });
     bind('c-rsel', 'rsel'); bind('c-r', 'r', true); bind('c-g', 'g', true); bind('c-mos', 'mos', true);
     bind('c-capex', 'capex'); bind('c-sbc', 'sbc'); bind('c-base', 'base'); bind('c-model', 'model'); bind('c-co', 'co');
+    $('co-chips').innerHTML = D.companies.map((c) => `<button type="button" data-co="${c.id}" aria-pressed="false">${esc(c.sym)}</button>`).join('');
+    $('co-chips').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; S.co = b.dataset.co; update(); });
     $('c-reset').addEventListener('click', () => { S = JSON.parse(JSON.stringify(DEF)); update(); });
     $('t-value').addEventListener('change', (e) => {
       const id = e.target.dataset && e.target.dataset.g1;
@@ -64,6 +66,7 @@
   function syncControls() {
     $('c-rsel').value = S.rsel; $('c-r').value = rate(); $('c-g').value = S.g; $('c-mos').value = S.mos;
     $('c-capex').value = S.capex; $('c-sbc').value = S.sbc; $('c-base').value = S.base; $('c-model').value = S.model; $('c-co').value = S.co;
+    [...$('co-chips').children].forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.co === S.co)));
   }
 
   // ---------- value table ----------
@@ -134,8 +137,43 @@
         mrow('greenwald', 'Greenwald', ratio === null ? 'No PP&amp;E history.' : `Capex minus growth capex (${ratio.toFixed(2)} × revenue growth ≈ ${big(b.growthCapex, c)}), never below D&amp;A unless total capex is lower.`) +
         mrow('all', 'All capex', 'Strictest: owner earnings = free cash flow.') + '</tbody>';
     }
+    renderBridge(c, b, period);
     renderHistory(c, o);
     renderSens(c, o);
+  }
+
+  // Waterfall: each line moves a running total from net income to owner earnings.
+  function renderBridge(c, b, period) {
+    $('bridge-h').textContent = `${c.name}: from net income to owner earnings, ${period}`;
+    if (c.oe_override || !b) {
+      $('bridge').innerHTML = '';
+      $('bridge-note').textContent = c.oe_override ? 'Not shown: this company is valued on free cash flow because its statements are not usable here (see the note above).' : 'Missing statement lines for this period.';
+      return;
+    }
+    const rows = [
+      ['Net income', b.ni],
+      ['+ Depreciation & amortization', b.da],
+      ['± Other non-cash & working capital', b.other],
+      [S.sbc === 'cost' ? 'Stock pay (counted as a cost)' : '+ Stock pay added back', b.sbcBack, S.sbc === 'cost'],
+      ['− Maintenance capex', -b.m],
+    ];
+    let run = 0;
+    const pts = [0];
+    rows.forEach((r) => { run += r[1]; pts.push(run); });
+    const lo = Math.min(0, ...pts), hi = Math.max(0, ...pts), span = hi - lo || 1;
+    const x = (v) => (v - lo) / span * 100;
+    const bar = (a, z, col) => `<div class="bar"><i class="zero" style="left:${x(0)}%"></i><span style="left:${x(Math.min(a, z))}%;width:${Math.max(0.6, Math.abs(x(z) - x(a)))}%;background:${col}"></span></div>`;
+    run = 0;
+    $('bridge').innerHTML = rows.map((r) => {
+      const a = run, z = run + r[1];
+      run = z;
+      const v = r[2] ? 'not added' : big(r[1], c);
+      return `<div class="bf-br"><span>${esc(r[0])}</span>${r[2] ? '<div class="bar"><i class="zero" style="left:' + x(0) + '%"></i></div>' : bar(a, z, r[1] < 0 ? 'var(--color-bad)' : 'var(--color-ok)')}<span class="v">${v}</span></div>`;
+    }).join('') + `<div class="bf-br tot"><span>= Owner earnings</span>${bar(0, run, 'var(--color-fg)')}<span class="v">${big(run, c)}</span></div>`;
+    const sh = c.ttm.shares;
+    $('bridge-note').innerHTML = `${money(run / sh, c)} per share vs ${money(b.ni / sh, c)} of net income per share. Green adds cash, red takes it away. ` +
+      (S.sbc === 'cost' ? `${big(b.sbc, c)} of stock pay is treated as a real cost, so it isn't added back. ` : '') +
+      `"Other" is ${big(b.other, c)}: ${b.other < 0 ? 'less cash came in than reported profit (paper gains, working capital tied up)' : 'more cash came in than reported profit'}. Follows the capex, stock-pay and base-year settings above.`;
   }
 
   function renderHistory(c, o) {
