@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Buffett review</title>
+<link rel="stylesheet" href="../assets/dash.css">
+<script src="../assets/d3.min.js"></script>
+<style>
+.bf{max-width:1180px;margin:0 auto;padding:16px 16px 24px;box-sizing:border-box;display:flex;flex-direction:column;gap:var(--cds-gap-lg);font-size:var(--cds-font-size-body)}
+.bf h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);line-height:1.2;margin:0}
+.bf-lede{margin:var(--cds-gap-sm) 0 0;line-height:1.55;max-width:78ch}
+.bf-meta{margin:var(--cds-gap-xs) 0 0;color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);line-height:1.5}
+.bf-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg)}
+.bf-card h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0}
+.bf-card h3{font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium);margin:var(--cds-gap-lg) 0 0}
+.bf-sub{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);margin:2px 0 0;line-height:1.5;max-width:90ch}
+.bf-controls{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:var(--cds-gap-sm);margin-top:var(--cds-gap-md)}
+.bf-controls label{display:flex;flex-direction:column;gap:4px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.bf-controls .row{display:flex;gap:6px;align-items:center}
+.bf-in{width:70px;font:inherit;font-size:var(--cds-font-size-body);text-align:right;background:var(--color-panel);color:var(--color-fg);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:.35em .5em}
+.bf-btn{font:inherit;font-size:var(--cds-font-size-caption);background:transparent;color:var(--color-fg-muted);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:.35em .75em;cursor:pointer;align-self:flex-end}
+.bf-btn:hover{color:var(--color-fg)}
+.bf-scroll{overflow-x:auto;margin-top:var(--cds-gap-md)}
+.bf-table{width:100%;border-collapse:collapse}
+.bf-table th,.bf-table td{padding:8px 10px;text-align:right;vertical-align:top;border-bottom:1px solid var(--color-border-line);font-variant-numeric:tabular-nums}
+.bf-table th:first-child,.bf-table td:first-child{text-align:left;padding-left:0}
+.bf-table thead th{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);font-weight:var(--cds-font-weight-medium);vertical-align:bottom}
+.bf-table tbody tr:last-child td{border-bottom:0}
+.bf-table td{white-space:nowrap}
+.bf-table td:first-child{white-space:normal}
+.bf-table td small{display:block;color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);margin-top:2px;line-height:1.4;white-space:normal}
+.bf-table tr.total td{font-weight:var(--cds-font-weight-medium);border-top:1px solid var(--color-fg-muted)}
+.bf-table .bf-in{width:52px;padding:.2em .4em}
+.bf-tag{display:inline-block;font-size:11px;line-height:1.4;padding:0 6px;border-radius:999px;border:1px solid var(--color-border-line);color:var(--color-fg-muted);margin-left:6px;white-space:nowrap}
+.ok{color:var(--color-ok)}.bad{color:var(--color-bad)}.mute{color:var(--color-fg-muted)}
+.bf-verdict{white-space:nowrap}
+.bf-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:var(--cds-gap-lg);margin-top:var(--cds-gap-md)}
+.bf-note{margin:var(--cds-gap-md) 0 0;padding:var(--cds-pad-md);border-left:3px solid var(--color-accent);background:var(--color-bg);border-radius:var(--cds-radius);line-height:1.6;max-width:95ch}
+.bf-chart{position:relative;min-height:240px;margin-top:var(--cds-gap-sm)}
+.bf-chart svg{display:block;width:100%}
+.bf-chart .tick text{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption);font-family:var(--font-anthropic-sans)}
+.bf-chart .domain{stroke:var(--cds-chart-axis)}
+.bf-chart .tick line{stroke:var(--cds-chart-grid)}
+.bf-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:8px 10px;font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums;white-space:nowrap;z-index:2}
+.bf-legend{display:flex;flex-wrap:wrap;gap:var(--cds-gap-md);margin-top:var(--cds-gap-xs);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.bf-legend span{display:inline-flex;align-items:center;gap:6px}
+.bf-sw{display:inline-block;width:10px;height:10px;border-radius:2px}
+.bf-grid td.hit{font-weight:var(--cds-font-weight-medium)}
+.bf-grid td.cur{outline:2px solid var(--color-fg-muted);outline-offset:-2px;border-radius:4px}
+.bf-list{margin:var(--cds-gap-sm) 0 0;padding-left:18px;line-height:1.6;max-width:95ch}
+.bf-list li{margin-bottom:6px}
+.bf-err{color:var(--color-bad)}
+</style>
+</head>
+<body>
+<nav class="site-nav" aria-label="Dashboards"><a href="../">Finance dashboards</a><a href="../watchlist/">Watchlist performance</a><a href="../fundamentals/">Fundamentals and risk</a><a href="./" aria-current="page">Buffett review</a></nav>
+<main class="bf" id="bf">
+  <header>
+    <h1>Buffett review</h1>
+    <p class="bf-lede">Each watchlist stock valued the way Warren Buffett described: owner earnings (the cash an owner could take out while keeping the business as strong as it is), grown conservatively, discounted at the long-term Treasury yield, then bought only with a margin of safety. Below that, his quality tests: steady returns on equity, little debt, predictable earnings and signs of a moat.</p>
+    <p class="bf-meta" id="bf-meta"></p>
+  </header>
+
+  <section class="bf-card" aria-labelledby="h-assume">
+    <h2 id="h-assume">Assumptions</h2>
+    <p class="bf-sub">Every number on the page updates when you change these. The settings are saved in the page address, so a link keeps them.</p>
+    <div class="bf-controls">
+      <label>Discount rate (Treasury)
+        <div class="row"><select class="dash-select" id="c-rsel"></select><input class="bf-in" id="c-r" type="number" step="0.05" min="1" max="15" aria-label="Discount rate %"></div>
+      </label>
+      <label>Long-run growth after year 10 (g, %)
+        <input class="bf-in" id="c-g" type="number" step="0.25" min="-2" max="5">
+      </label>
+      <label>Margin of safety (%)
+        <input class="bf-in" id="c-mos" type="number" step="5" min="0" max="80">
+      </label>
+      <label>Maintenance capex estimate
+        <select class="dash-select" id="c-capex">
+          <option value="da">Depreciation &amp; amortization (proxy)</option>
+          <option value="greenwald">Greenwald: capex minus growth capex</option>
+          <option value="all">All capex (owner earnings = free cash flow)</option>
+        </select>
+      </label>
+      <label>Stock-based pay
+        <select class="dash-select" id="c-sbc">
+          <option value="cost">Count as a cost (Buffett's view)</option>
+          <option value="addback">Add back as non-cash</option>
+        </select>
+      </label>
+      <label>Base year
+        <select class="dash-select" id="c-base">
+          <option value="ttm">Last 12 months</option>
+          <option value="avg3">Average of last 3 fiscal years</option>
+        </select>
+      </label>
+      <label>Value used for buy price
+        <select class="dash-select" id="c-model">
+          <option value="two">10-year projection + perpetuity</option>
+          <option value="perp">Perpetuity shortcut OE ÷ (r − g)</option>
+        </select>
+      </label>
+      <button class="bf-btn" id="c-reset" type="button">Reset to defaults</button>
+    </div>
+    <p class="bf-err" id="c-err" hidden></p>
+  </section>
+
+  <section class="bf-card" aria-labelledby="h-value">
+    <h2 id="h-value">Intrinsic value vs price</h2>
+    <p class="bf-sub" id="value-sub"></p>
+    <div class="bf-scroll"><table class="bf-table" id="t-value"></table></div>
+  </section>
+
+  <section class="bf-card" aria-labelledby="h-oe">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--cds-gap-sm);align-items:flex-end">
+      <div><h2 id="h-oe">Owner earnings, step by step</h2><p class="bf-sub">Net income + depreciation &amp; amortization ± other non-cash charges ± working-capital changes − maintenance capex. The first three lines add up to operating cash flow.</p></div>
+      <select class="dash-select" id="c-co" aria-label="Company"></select>
+    </div>
+    <div class="bf-note" id="co-note"></div>
+    <div class="bf-two">
+      <div>
+        <h3 id="oe-h">Build-up</h3>
+        <div class="bf-scroll" style="margin-top:var(--cds-gap-xs)"><table class="bf-table" id="t-oe"></table></div>
+        <h3>Maintenance capex: three estimates</h3>
+        <p class="bf-sub">Companies don't report maintenance capex, so it has to be estimated. The gap between these rows is how uncertain owner earnings really are.</p>
+        <div class="bf-scroll" style="margin-top:var(--cds-gap-xs)"><table class="bf-table" id="t-maint"></table></div>
+      </div>
+      <div>
+        <h3>Net income and owner earnings per share, by fiscal year</h3>
+        <p class="bf-sub">Owner earnings use the capex and stock-pay settings above. Hover a bar for values.</p>
+        <div class="bf-legend" id="hist-legend"></div>
+        <div class="bf-chart" id="hist"></div>
+        <h3>Perpetuity value per share at other rates</h3>
+        <p class="bf-sub" id="sens-sub"></p>
+        <div class="bf-scroll" style="margin-top:var(--cds-gap-xs)"><table class="bf-table bf-grid" id="t-sens"></table></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bf-card" aria-labelledby="h-q">
+    <h2 id="h-q">Buffett quality checks</h2>
+    <p class="bf-sub" id="q-sub">Last ten fiscal years. Pass marks are common rules of thumb drawn from Buffett's letters and the books written about his method, not his exact numbers.</p>
+    <div class="bf-scroll"><table class="bf-table" id="t-q"></table></div>
+  </section>
+
+  <section class="bf-card" aria-labelledby="h-method">
+    <h2 id="h-method">How this is worked out, and its limits</h2>
+    <ul class="bf-list" id="method"></ul>
+  </section>
+</main>
+<div class="dash-sources-wrap"><h2>Sources</h2><ul id="sources"></ul></div>
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
