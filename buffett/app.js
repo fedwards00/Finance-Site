@@ -223,8 +223,17 @@
     $('t-q').innerHTML = h + '</tbody>';
   }
 
+  function renderMoat() {
+    $('moat').innerHTML = D.companies.filter((c) => c.moat).map((c) => `<article><h3>${esc(c.name)}${c.pile === 'hard' ? '<span class="bf-tag">too hard?</span>' : ''}</h3>
+      <p><span class="k">Where the moat comes from</span>${esc(c.moat.source)}</p>
+      <p><span class="k">Outlook and threats</span>${esc(c.moat.outlook)}</p>
+      <p><span class="k">Signs it is eroding or holding</span>${esc(c.moat.watch)}</p></article>`).join('');
+    if (D.meta.moat_date) $('moat-sub').textContent += ` Claude's view as of ${D.meta.moat_date}.`;
+  }
+
   function renderStatic() {
     const m = D.meta;
+    renderMoat();
     $('bf-meta').textContent = `Prices: close on ${m.price_date}. Treasury yields: ${m.treasury.date} (10-year ${m.treasury.y10}%, 30-year ${m.treasury.y30}%). Statements through each company's latest quarter (Sep or Oct 2026). Prepared ${m.prepared}. Not investment advice.`;
     $('method').innerHTML = [
       '<b>Owner earnings</b> = operating cash flow (net income + D&amp;A + other non-cash items + working-capital changes) − maintenance capex, minus stock-based pay when it is counted as a cost. Owner earnings are after interest and tax, so they belong to shareholders: value is compared straight to market value, without adding cash or subtracting debt.',

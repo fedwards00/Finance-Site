@@ -52,6 +52,11 @@
 .bf-list{margin:var(--cds-gap-sm) 0 0;padding-left:18px;line-height:1.6;max-width:95ch}
 .bf-list li{margin-bottom:6px}
 .bf-err{color:var(--color-bad)}
+.bf-moat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:var(--cds-gap-md);margin-top:var(--cds-gap-md)}
+.bf-moat article{background:var(--color-bg);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-md);line-height:1.55}
+.bf-moat h3{margin:0 0 6px;font-size:var(--cds-font-size-body)}
+.bf-moat p{margin:0 0 8px}.bf-moat p:last-child{margin-bottom:0}
+.bf-moat .k{display:block;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);font-weight:var(--cds-font-weight-medium)}
 </style>
 </head>
 <body>
@@ -142,6 +147,12 @@
     <h2 id="h-q">Buffett quality checks</h2>
     <p class="bf-sub" id="q-sub">Last ten fiscal years. Pass marks are common rules of thumb drawn from Buffett's letters and the books written about his method, not his exact numbers.</p>
     <div class="bf-scroll"><table class="bf-table" id="t-q"></table></div>
+  </section>
+
+  <section class="bf-card" aria-labelledby="h-moat">
+    <h2 id="h-moat">Moat outlook: will the advantage last?</h2>
+    <p class="bf-sub" id="moat-sub">The quality checks above look backward. Buffett's real question is whether the moat will still be there in 10 to 20 years. These are short written views with no scores, and they don't change any number on this page. Act on them through the growth, g and margin-of-safety settings.</p>
+    <div class="bf-moat" id="moat"></div>
   </section>
 
   <section class="bf-card" aria-labelledby="h-method">
