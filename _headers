@@ -8,3 +8,6 @@
 
 /fundamentals/data/*
   Cache-Control: no-cache
+
+/buffett/data/*
+  Cache-Control: no-cache
